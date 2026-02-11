@@ -117,25 +117,17 @@ export default function ProductDetailPage() {
   const product = mockProducts[productId as keyof typeof mockProducts]
 
   const { addToCart } = useCart()
-  const { themeMode } = useTheme()
+  const { isDark } = useTheme()
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [selectedTab, setSelectedTab] = useState('description')
 
   const getThemeGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-500 to-orange-500'
-      case 'sunset':
-        return 'from-red-600 to-orange-600'
-      case 'moonrise':
-        return 'from-blue-600 to-purple-600'
-      case 'moonset':
-        return 'from-gray-600 to-gray-700'
-      default:
-        return 'from-pink-500 to-orange-500'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-600 to-purple-600'
+      : 'from-pink-500 to-orange-500'
   }
 
   const formatPrice = (price: number) => {
@@ -147,13 +139,7 @@ export default function ProductDetailPage() {
 
   const handleAddToCart = () => {
     if (product) {
-      addToCart({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        image: product.images[0],
-        quantity: quantity,
-      })
+      addToCart(String(product.id), quantity)
     }
   }
 

@@ -7,31 +7,8 @@ import { useCart } from '@/contexts/CartContext'
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { themeMode, setTheme, setThemeMode, isDark } = useTheme()
+  const { setTheme, isDark } = useTheme()
   const { itemCount } = useCart()
-
-  const themeModes = [
-    {
-      key: 'sunrise',
-      label: 'Sunrise',
-      gradient: 'from-pink-500 via-orange-500 to-yellow-500',
-    },
-    {
-      key: 'sunset',
-      label: 'Sunset',
-      gradient: 'from-red-600 via-orange-600 to-orange-700',
-    },
-    {
-      key: 'moonrise',
-      label: 'Moonrise',
-      gradient: 'from-blue-700 via-purple-700 to-purple-800',
-    },
-    {
-      key: 'moonset',
-      label: 'Moonset',
-      gradient: 'from-gray-800 via-gray-600 to-gray-500',
-    },
-  ] as const
 
   return (
     <nav className='fixed top-0 right-0 left-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-700 dark:bg-gray-900/80'>
@@ -71,22 +48,6 @@ export function Navbar() {
             >
               About
             </Link>
-
-            {/* Theme Mode Selector */}
-            <div className='flex items-center space-x-2'>
-              {themeModes.map(mode => (
-                <button
-                  key={mode.key}
-                  onClick={() => setThemeMode(mode.key)}
-                  className={`h-6 w-6 rounded-full bg-gradient-to-r ${mode.gradient} border-2 transition-all ${
-                    themeMode === mode.key
-                      ? 'scale-110 border-gray-800 dark:border-white'
-                      : 'border-gray-300 hover:scale-105 dark:border-gray-600'
-                  }`}
-                  title={mode.label}
-                />
-              ))}
-            </div>
 
             {/* Theme Toggle */}
             <button
@@ -272,25 +233,8 @@ export function Navbar() {
                 </Link>
               </div>
 
-              {/* Mobile theme controls */}
+              {/* Mobile theme toggle */}
               <div className='px-3 py-2'>
-                <div className='mb-2 flex items-center space-x-2'>
-                  <span className='text-sm text-gray-600 dark:text-gray-400'>
-                    Theme:
-                  </span>
-                  {themeModes.map(mode => (
-                    <button
-                      key={mode.key}
-                      onClick={() => setThemeMode(mode.key)}
-                      className={`h-6 w-6 rounded-full bg-gradient-to-r ${mode.gradient} border-2 transition-all ${
-                        themeMode === mode.key
-                          ? 'scale-110 border-gray-800 dark:border-white'
-                          : 'border-gray-300 dark:border-gray-600'
-                      }`}
-                      title={mode.label}
-                    />
-                  ))}
-                </div>
                 <button
                   onClick={() => setTheme(isDark ? 'light' : 'dark')}
                   className='flex items-center space-x-2 text-sm text-gray-700 dark:text-gray-300'

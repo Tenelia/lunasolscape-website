@@ -6,16 +6,19 @@ import { NextRequest, NextResponse } from 'next/server'
 // Fallback handler when Payload is not available
 const fallbackHandler = () => {
   return NextResponse.json(
-    { 
-      error: 'CMS functionality unavailable', 
-      message: 'This deployment does not include database connectivity' 
+    {
+      error: 'CMS functionality unavailable',
+      message: 'This deployment does not include database connectivity',
     },
     { status: 503 }
   )
 }
 
 // Dynamic route handlers with proper signature
-export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string[] }> }) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ slug: string[] }> }
+) {
   try {
     const { REST_GET } = await import('@payloadcms/next/routes')
     const config = await import('@payload-config')
@@ -27,7 +30,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 }
 
-export async function POST(request: NextRequest, { params }: { params: Promise<{ slug: string[] }> }) {
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ slug: string[] }> }
+) {
   try {
     const { REST_POST } = await import('@payloadcms/next/routes')
     const config = await import('@payload-config')
@@ -39,7 +45,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: Promise<{ slug: string[] }> }) {
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ slug: string[] }> }
+) {
   try {
     const { REST_DELETE } = await import('@payloadcms/next/routes')
     const config = await import('@payload-config')
@@ -51,7 +60,10 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
   }
 }
 
-export async function PATCH(request: NextRequest, { params }: { params: Promise<{ slug: string[] }> }) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ slug: string[] }> }
+) {
   try {
     const { REST_PATCH } = await import('@payloadcms/next/routes')
     const config = await import('@payload-config')

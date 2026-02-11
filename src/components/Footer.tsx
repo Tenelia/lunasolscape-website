@@ -4,21 +4,13 @@ import Link from 'next/link'
 import { useTheme } from './ThemeProvider'
 
 export function Footer() {
-  const { themeMode } = useTheme()
+  const { isDark } = useTheme()
 
   const getAccentGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-yellow-500 to-pink-500'
-      case 'sunset':
-        return 'from-red-600 to-orange-600'
-      case 'moonrise':
-        return 'from-blue-600 to-purple-600'
-      case 'moonset':
-        return 'from-gray-600 to-gray-700'
-      default:
-        return 'from-yellow-500 to-pink-500'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-600 to-purple-600'
+      : 'from-yellow-500 to-pink-500'
   }
 
   const quickLinks = [

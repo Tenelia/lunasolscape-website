@@ -1,26 +1,24 @@
 # LunaSolscape E-commerce Development Guide
 
 ## Project Overview
-LunaSolscape is a celestial-themed jewelry e-commerce platform built with **Next.js 15 + PayloadCMS 3 + PostgreSQL + TailwindCSS v4.1**. The USP is the **color gradient product sorting** that mirrors celestial transitions (sunrise → sunset, moonrise → moonset).
+LunaSolscape is a celestial-themed jewelry e-commerce platform built with **Next.js 15 + PayloadCMS 3 + PostgreSQL + TailwindCSS v4.1**. The USP is the **color gradient product sorting** that mirrors celestial transitions (sunrise → moonrise).
 
 ## Architecture Patterns
 
-### Dual Theme System
+### Theme System
 
-- **ThemeMode**: `sunrise` | `sunset` | `moonrise` | `moonset` (celestial gradient themes)
-- Components use `useTheme()` hook to access both states
+- **Light Mode**: Uses sunrise color palette (pink/orange/yellow gradients)
+- **Dark Mode**: Uses moonrise color palette (blue/purple/indigo gradients)
+- Components use `useTheme()` hook to access `isDark` boolean
 - CSS classes dynamically apply via `ThemeProvider` context
 
 ```tsx
 // Example: ColorGradientShowcase.tsx shows theme-aware gradients
 const getSectionGradient = () => {
-  switch (themeMode) {
-    case 'sunrise':
-      return 'from-pink-50 to-orange-50'
-    case 'moonrise':
-      return 'from-blue-50 to-purple-50'
-    // ...
-  }
+  // Light mode: sunrise palette, Dark mode: moonrise palette
+  return isDark
+    ? 'from-blue-50 to-purple-50'
+    : 'from-pink-50 to-orange-50'
 }
 ```
 

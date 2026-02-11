@@ -57,13 +57,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart, getCartItemQuantity } = useCart()
 
   const handleAddToCart = () => {
-    addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      quantity: 1,
-    })
+    addToCart(product.id, 1)
   }
 
   const handleWishlistToggle = () => {

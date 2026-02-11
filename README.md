@@ -4,7 +4,7 @@ A modern, dynamic e-commerce platform for tastefully designed accessories and je
 
 ## Project Overview
 
-LunaSolscape.com is designed to be the premier online destination for curated accessories and jewelry across all price segments. The platform offers an immersive shopping experience inspired by the celestial and natural world, featuring dynamic light/dark mode transitions that mirror the progression from sunrise to sunset, and moonrise to moonset. The original intent was to make this an ecommerce template that is easy to edit.
+LunaSolscape.com is designed to be the premier online destination for curated accessories and jewelry across all price segments. The platform offers an immersive shopping experience inspired by the celestial and natural world, featuring dynamic light/dark mode transitions with sunrise and moonrise color palettes. The original intent was to make this an ecommerce template that is easy to edit.
 
 ## Key Features
 
@@ -16,16 +16,19 @@ LunaSolscape.com is designed to be the premier online destination for curated ac
 - **Mobile-Responsive Design**: Optimized for all devices and screen sizes(pending)
 
 ### Unique Brand Features
-- **Color Gradient Sorting**: product sorting by color in beautiful gradients from sunrise to moonset
+- **Color Gradient Sorting**: product sorting by color in beautiful gradients from sunrise to moonrise
 - **Dynamic Theme System**: Smooth transitions between light and dark modes with celestial-inspired color palettes
 - **Curated Collections**: Thoughtfully organized product categories and designer collections
 - **Brand Blog**: Markdown-supported content management for brand storytelling
 
 ### Technical Features
-- **Payment Integration**: Stripe, PayPal, and GrabPay support (pending)
-- **Shipping Integration**: FedEx, DHL, USPS API integration for automated tracking (pending)
-- **Admin Dashboard**: Powered by Payload CMS for content and product management (pending)
-- **SEO Optimized**: Built with Next.js for optimal performance and search visibility
+- **Payment Integration**: Stripe payment processing (configured)
+- **Shopping Cart**: Server-side cart management with guest checkout support
+- **Product Variants**: Native variant support via Payload Ecommerce Plugin
+- **Admin Dashboard**: Powered by Payload CMS for content and product management
+- **SEO Optimized**: Built-in SEO plugin with Next.js for optimal performance
+- **WCAG AAA Accessibility**: All color combinations meet highest accessibility standards
+- **Layout Builder**: Dynamic page layouts with customizable blocks
 
 ## Technology Stack
 
@@ -37,7 +40,11 @@ LunaSolscape.com is designed to be the premier online destination for curated ac
 
 ### Backend & CMS
 - **Payload CMS 3.49**: Headless CMS for content and product management
+- **Payload Ecommerce Plugin**: Enterprise-grade ecommerce functionality
+- **Payload SEO Plugin**: Built-in SEO management
+- **Payload Form Builder Plugin**: Contact forms and more
 - **PostgreSQL**: Relational database for core e-commerce data
+- **Stripe**: Payment processing integration
 - **GraphQL**: API layer for efficient data querying
 
 ### Development Tools
@@ -71,9 +78,12 @@ npm install
 cp .env.example .env.local
 
 # Configure your environment variables:
-# - DATABASE_URI (for Payload CMS)
-# - Payment gateway API keys
-# - Shipping carrier API keys
+# - DATABASE_URI (PostgreSQL connection string)
+# - PAYLOAD_SECRET (random secret key)
+# - STRIPE_SECRET_KEY (Stripe secret key)
+# - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (Stripe publishable key)
+# - STRIPE_WEBHOOKS_SIGNING_SECRET (Stripe webhook secret)
+# - PREVIEW_SECRET (for draft previews)
 ```
 
 4. Start the development server:
@@ -95,6 +105,8 @@ The application will be available at `http://localhost:3000`.
 - `npm run format:check`: Check code formatting
 - `npm run type-check`: Run TypeScript type checking
 - `npm run generate:types`: Generate Payload CMS types (requires DATABASE_URI)
+- `npm run validate:colors`: Validate color palettes meet WCAG AAA standards
+- `npm run test:accessibility`: Run accessibility tests
 
 ## Project Structure
 

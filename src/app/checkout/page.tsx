@@ -30,7 +30,7 @@ interface PaymentMethod {
 
 export default function CheckoutPage() {
   const { items, total, clearCart } = useCart()
-  const { themeMode } = useTheme()
+  const { isDark } = useTheme()
   const [currentStep, setCurrentStep] = useState(1)
   const [isProcessing, setIsProcessing] = useState(false)
 
@@ -55,18 +55,10 @@ export default function CheckoutPage() {
   })
 
   const getThemeGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-500 to-orange-500'
-      case 'sunset':
-        return 'from-red-600 to-orange-600'
-      case 'moonrise':
-        return 'from-blue-600 to-purple-600'
-      case 'moonset':
-        return 'from-gray-600 to-gray-700'
-      default:
-        return 'from-pink-500 to-orange-500'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-600 to-purple-600'
+      : 'from-pink-500 to-orange-500'
   }
 
   const formatPrice = (price: number) => {
@@ -217,32 +209,48 @@ export default function CheckoutPage() {
                   </h2>
 
                   <div className='mt-4 space-y-4'>
-                    {items.map(item => (
-                      <div
-                        key={item.id}
-                        className='flex items-center space-x-4'
-                      >
-                        <div className='relative h-16 w-16 overflow-hidden rounded'>
-                          <Image
-                            src={item.image}
-                            alt={item.name}
-                            fill
-                            className='object-cover'
-                          />
-                        </div>
-                        <div className='flex-1'>
-                          <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
-                            {item.name}
-                          </h3>
-                          <p className='text-sm text-gray-500 dark:text-gray-400'>
-                            Qty: {item.quantity}
+                    {items.map((item, index) => {
+                      const product =
+                        typeof item.product === 'object' ? item.product : null
+                      const productName = product?.name || 'Product'
+                      const productPrice =
+                        product?.priceInUSD || product?.price || 0
+                      const productImage =
+                        typeof product?.image === 'object' && product.image?.url
+                          ? product.image.url
+                          : typeof product?.image === 'object' &&
+                              product.image?.filename
+                            ? `/media/${product.image.filename}`
+                            : '/api/placeholder/200/200'
+                      const itemId = item.id || `item-${index}`
+
+                      return (
+                        <div
+                          key={itemId}
+                          className='flex items-center space-x-4'
+                        >
+                          <div className='relative h-16 w-16 overflow-hidden rounded'>
+                            <Image
+                              src={productImage}
+                              alt={productName}
+                              fill
+                              className='object-cover'
+                            />
+                          </div>
+                          <div className='flex-1'>
+                            <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
+                              {productName}
+                            </h3>
+                            <p className='text-sm text-gray-500 dark:text-gray-400'>
+                              Qty: {item.quantity}
+                            </p>
+                          </div>
+                          <p className='text-sm font-medium text-gray-900 dark:text-white'>
+                            {formatPrice(productPrice * item.quantity)}
                           </p>
                         </div>
-                        <p className='text-sm font-medium text-gray-900 dark:text-white'>
-                          {formatPrice(item.price * item.quantity)}
-                        </p>
-                      </div>
-                    ))}
+                      )
+                    })}
                   </div>
 
                   <div className='mt-6 space-y-2 border-t border-gray-200 pt-4 dark:border-gray-700'>

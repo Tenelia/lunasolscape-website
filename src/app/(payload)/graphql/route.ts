@@ -6,9 +6,9 @@ import { NextRequest, NextResponse } from 'next/server'
 // Fallback handler when Payload is not available
 const fallbackHandler = () => {
   return NextResponse.json(
-    { 
-      error: 'GraphQL functionality unavailable', 
-      message: 'This deployment does not include database connectivity' 
+    {
+      error: 'GraphQL functionality unavailable',
+      message: 'This deployment does not include database connectivity',
     },
     { status: 503 }
   )

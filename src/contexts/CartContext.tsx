@@ -1,12 +1,30 @@
 'use client'
 
-import React, { createContext, useContext, useReducer, useEffect } from 'react'
+import React, {
+  createContext,
+  useContext,
+  useReducer,
+  useEffect,
+  useCallback,
+} from 'react'
 
 interface CartItem {
-  id: string
-  name: string
-  price: number
-  image: string
+  id?: string | null
+  product?:
+    | number
+    | {
+        id: number
+        name?: string
+        priceInUSD?: number | null
+        price?: number
+        image?:
+          | number
+          | {
+              url?: string
+              filename?: string
+              alt?: string
+            }
+      }
   quantity: number
 }
 
@@ -14,82 +32,56 @@ interface CartState {
   items: CartItem[]
   total: number
   itemCount: number
+  isLoading: boolean
+  error: string | null
+  cartId?: string
 }
 
 type CartAction =
-  | {
-      type: 'ADD_ITEM'
-      payload: Omit<CartItem, 'quantity'> & { quantity?: number }
-    }
+  | { type: 'SET_LOADING'; payload: boolean }
+  | { type: 'SET_ERROR'; payload: string | null }
+  | { type: 'LOAD_CART'; payload: { items: CartItem[]; cartId?: string } }
+  | { type: 'ADD_ITEM'; payload: { productId: string; quantity?: number } }
   | { type: 'REMOVE_ITEM'; payload: string }
   | { type: 'UPDATE_QUANTITY'; payload: { id: string; quantity: number } }
   | { type: 'CLEAR_CART' }
-  | { type: 'LOAD_CART'; payload: CartState }
 
 const initialState: CartState = {
   items: [],
   total: 0,
   itemCount: 0,
+  isLoading: false,
+  error: null,
 }
 
 const cartReducer = (state: CartState, action: CartAction): CartState => {
   switch (action.type) {
-    case 'ADD_ITEM': {
-      const { quantity = 1, ...item } = action.payload
-      const existingItem = state.items.find(i => i.id === item.id)
+    case 'SET_LOADING':
+      return { ...state, isLoading: action.payload, error: null }
 
-      let newItems: CartItem[]
-      if (existingItem) {
-        newItems = state.items.map(i =>
-          i.id === item.id ? { ...i, quantity: i.quantity + quantity } : i
-        )
-      } else {
-        newItems = [...state.items, { ...item, quantity }]
+    case 'SET_ERROR':
+      return { ...state, error: action.payload, isLoading: false }
+
+    case 'LOAD_CART': {
+      const items = action.payload.items || []
+      const total = items.reduce((sum, item) => {
+        const product = typeof item.product === 'object' ? item.product : null
+        const price = product?.priceInUSD || product?.price || 0
+        return sum + price * item.quantity
+      }, 0)
+      const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
+      return {
+        ...state,
+        items,
+        total,
+        itemCount,
+        cartId: action.payload.cartId,
+        error: null,
       }
-
-      const total = newItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      )
-      const itemCount = newItems.reduce((sum, item) => sum + item.quantity, 0)
-
-      return { items: newItems, total, itemCount }
-    }
-
-    case 'REMOVE_ITEM': {
-      const newItems = state.items.filter(item => item.id !== action.payload)
-      const total = newItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      )
-      const itemCount = newItems.reduce((sum, item) => sum + item.quantity, 0)
-
-      return { items: newItems, total, itemCount }
-    }
-
-    case 'UPDATE_QUANTITY': {
-      const { id, quantity } = action.payload
-      if (quantity <= 0) {
-        return cartReducer(state, { type: 'REMOVE_ITEM', payload: id })
-      }
-
-      const newItems = state.items.map(item =>
-        item.id === id ? { ...item, quantity } : item
-      )
-      const total = newItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      )
-      const itemCount = newItems.reduce((sum, item) => sum + item.quantity, 0)
-
-      return { items: newItems, total, itemCount }
     }
 
     case 'CLEAR_CART':
-      return initialState
-
-    case 'LOAD_CART':
-      return action.payload
+      return { ...initialState, cartId: state.cartId }
 
     default:
       return state
@@ -97,12 +89,13 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
 }
 
 interface CartContextType extends CartState {
-  addToCart: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => void
-  removeFromCart: (id: string) => void
-  updateQuantity: (id: string, quantity: number) => void
-  clearCart: () => void
-  isInCart: (id: string) => boolean
-  getCartItemQuantity: (id: string) => number
+  addToCart: (productId: string, quantity?: number) => Promise<void>
+  removeFromCart: (itemId: string) => Promise<void>
+  updateQuantity: (itemId: string, quantity: number) => Promise<void>
+  clearCart: () => Promise<void>
+  isInCart: (productId: string) => boolean
+  getCartItemQuantity: (productId: string) => number
+  refreshCart: () => Promise<void>
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
@@ -122,50 +115,181 @@ interface CartProviderProps {
 export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(cartReducer, initialState)
 
-  // Load cart from localStorage on mount
-  useEffect(() => {
-    const savedCart = localStorage.getItem('lunasolscape-cart')
-    if (savedCart) {
-      try {
-        const cartData = JSON.parse(savedCart)
-        dispatch({ type: 'LOAD_CART', payload: cartData })
-      } catch (error) {
-        console.error('Failed to load cart from localStorage:', error)
+  const refreshCart = useCallback(async () => {
+    try {
+      dispatch({ type: 'SET_LOADING', payload: true })
+      dispatch({ type: 'SET_ERROR', payload: null })
+      const response = await fetch('/api/cart', { credentials: 'include' })
+
+      if (!response.ok) {
+        throw new Error('Failed to load cart')
       }
+
+      const cart = await response.json()
+
+      dispatch({
+        type: 'LOAD_CART',
+        payload: {
+          items: cart.items || [],
+          cartId: cart.id,
+        },
+      })
+    } catch (error) {
+      dispatch({
+        type: 'SET_ERROR',
+        payload: error instanceof Error ? error.message : 'Failed to load cart',
+      })
+    } finally {
+      dispatch({ type: 'SET_LOADING', payload: false })
     }
   }, [])
 
-  // Save cart to localStorage whenever state changes
+  // Load cart on mount
   useEffect(() => {
-    localStorage.setItem('lunasolscape-cart', JSON.stringify(state))
-  }, [state])
+    refreshCart()
+  }, [refreshCart])
 
-  const addToCart = (
-    item: Omit<CartItem, 'quantity'> & { quantity?: number }
-  ) => {
-    dispatch({ type: 'ADD_ITEM', payload: item })
-  }
+  const addToCart = useCallback(
+    async (productId: string, quantity = 1) => {
+      try {
+        dispatch({ type: 'SET_LOADING', payload: true })
+        dispatch({ type: 'SET_ERROR', payload: null })
+        const response = await fetch('/api/cart', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId, quantity }),
+          credentials: 'include',
+        })
 
-  const removeFromCart = (id: string) => {
-    dispatch({ type: 'REMOVE_ITEM', payload: id })
-  }
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}))
+          throw new Error(errorData.error || 'Failed to add item to cart')
+        }
 
-  const updateQuantity = (id: string, quantity: number) => {
-    dispatch({ type: 'UPDATE_QUANTITY', payload: { id, quantity } })
-  }
+        await refreshCart()
+      } catch (error) {
+        dispatch({
+          type: 'SET_ERROR',
+          payload:
+            error instanceof Error
+              ? error.message
+              : 'Failed to add item to cart',
+        })
+      } finally {
+        dispatch({ type: 'SET_LOADING', payload: false })
+      }
+    },
+    [refreshCart]
+  )
 
-  const clearCart = () => {
-    dispatch({ type: 'CLEAR_CART' })
-  }
+  const removeFromCart = useCallback(
+    async (itemId: string) => {
+      try {
+        dispatch({ type: 'SET_LOADING', payload: true })
+        dispatch({ type: 'SET_ERROR', payload: null })
+        const response = await fetch(`/api/cart?itemId=${itemId}`, {
+          method: 'DELETE',
+          credentials: 'include',
+        })
 
-  const isInCart = (id: string) => {
-    return state.items.some(item => item.id === id)
-  }
+        if (!response.ok) {
+          throw new Error('Failed to remove item from cart')
+        }
 
-  const getCartItemQuantity = (id: string) => {
-    const item = state.items.find(item => item.id === id)
-    return item ? item.quantity : 0
-  }
+        await refreshCart()
+      } catch (error) {
+        dispatch({
+          type: 'SET_ERROR',
+          payload:
+            error instanceof Error
+              ? error.message
+              : 'Failed to remove item from cart',
+        })
+      } finally {
+        dispatch({ type: 'SET_LOADING', payload: false })
+      }
+    },
+    [refreshCart]
+  )
+
+  const updateQuantity = useCallback(
+    async (itemId: string, quantity: number) => {
+      if (quantity <= 0) {
+        await removeFromCart(itemId)
+        return
+      }
+
+      // For now, remove and re-add with new quantity
+      // In a full implementation, you'd have a PATCH endpoint
+      try {
+        await removeFromCart(itemId)
+        const item = state.items.find(i => i.id === itemId)
+        if (item) {
+          const product = typeof item.product === 'object' ? item.product : null
+          const productId = product?.id
+            ? String(product.id)
+            : typeof item.product === 'number'
+              ? String(item.product)
+              : null
+          if (productId) {
+            await addToCart(productId, quantity)
+          }
+        }
+      } catch (error) {
+        console.error('Failed to update quantity:', error)
+      }
+    },
+    [state.items, removeFromCart, addToCart]
+  )
+
+  const clearCart = useCallback(async () => {
+    try {
+      dispatch({ type: 'SET_ERROR', payload: null })
+      // Clear all items one by one
+      for (const item of state.items) {
+        if (item.id) {
+          await removeFromCart(item.id)
+        }
+      }
+    } catch (error) {
+      dispatch({
+        type: 'SET_ERROR',
+        payload:
+          error instanceof Error ? error.message : 'Failed to clear cart',
+      })
+    }
+  }, [state.items, removeFromCart])
+
+  const isInCart = useCallback(
+    (productId: string) => {
+      return state.items.some(item => {
+        const product = typeof item.product === 'object' ? item.product : null
+        const itemProductId = product?.id
+          ? String(product.id)
+          : typeof item.product === 'number'
+            ? String(item.product)
+            : null
+        return itemProductId === productId
+      })
+    },
+    [state.items]
+  )
+
+  const getCartItemQuantity = useCallback(
+    (productId: string) => {
+      const item = state.items.find(item => {
+        const product = typeof item.product === 'object' ? item.product : null
+        const itemProductId = product?.id
+          ? String(product.id)
+          : typeof item.product === 'number'
+            ? String(item.product)
+            : null
+        return itemProductId === productId
+      })
+      return item ? item.quantity : 0
+    },
+    [state.items]
+  )
 
   const value: CartContextType = {
     ...state,
@@ -175,6 +299,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
     clearCart,
     isInCart,
     getCartItemQuantity,
+    refreshCart,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

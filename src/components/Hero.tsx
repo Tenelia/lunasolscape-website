@@ -4,90 +4,32 @@ import Link from 'next/link'
 import { useTheme } from './ThemeProvider'
 
 export function Hero() {
-  const { themeMode, isDark } = useTheme()
+  const { isDark } = useTheme()
 
   const getHeroGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-500/20 via-orange-500/20 to-yellow-500/20'
-      case 'sunset':
-        return 'from-red-600/20 via-orange-600/20 to-orange-700/20'
-      case 'moonrise':
-        return 'from-blue-700/20 via-purple-700/20 to-purple-800/20'
-      case 'moonset':
-        return 'from-gray-800/20 via-gray-600/20 to-gray-500/20'
-      default:
-        return 'from-pink-500/20 via-orange-500/20 to-yellow-500/20'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-700/20 via-purple-700/20 to-purple-800/20'
+      : 'from-pink-500/20 via-orange-500/20 to-yellow-500/20'
   }
 
   const getTextGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-600 via-orange-600 to-yellow-600'
-      case 'sunset':
-        return 'from-red-700 via-orange-700 to-orange-800'
-      case 'moonrise':
-        return 'from-blue-800 via-purple-800 to-purple-900'
-      case 'moonset':
-        return 'from-gray-700 via-gray-500 to-gray-600'
-      default:
-        return 'from-pink-600 via-orange-600 to-yellow-600'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-800 via-purple-800 to-purple-900'
+      : 'from-pink-600 via-orange-600 to-yellow-600'
   }
 
   const getSubtitleColor = () => {
-    // Better contrast for light themes
-    if (isDark) {
-      return 'text-gray-300'
-    }
-    switch (themeMode) {
-      case 'sunrise':
-      case 'sunset':
-        return 'text-gray-800' // Darker text for warm, light backgrounds
-      case 'moonrise':
-        return 'text-gray-700' 
-      case 'moonset':
-        return 'text-gray-700'
-      default:
-        return 'text-gray-800'
-    }
+    return isDark ? 'text-gray-300' : 'text-gray-800'
   }
 
   const getDescriptionColor = () => {
-    // Better contrast for description text
-    if (isDark) {
-      return 'text-gray-400'
-    }
-    switch (themeMode) {
-      case 'sunrise':
-      case 'sunset':
-        return 'text-gray-700' // Darker text for warm, light backgrounds
-      case 'moonrise':
-        return 'text-gray-600'
-      case 'moonset':
-        return 'text-gray-600'
-      default:
-        return 'text-gray-700'
-    }
+    return isDark ? 'text-gray-400' : 'text-gray-700'
   }
 
   const getFeatureTextColor = () => {
-    // Better contrast for feature text
-    if (isDark) {
-      return 'text-gray-400'
-    }
-    switch (themeMode) {
-      case 'sunrise':
-      case 'sunset':
-        return 'text-gray-600' // Darker text for warm, light backgrounds
-      case 'moonrise':
-        return 'text-gray-600'
-      case 'moonset':
-        return 'text-gray-600'
-      default:
-        return 'text-gray-600'
-    }
+    return isDark ? 'text-gray-400' : 'text-gray-600'
   }
 
   return (
@@ -109,16 +51,20 @@ export function Hero() {
           </h1>
 
           {/* Subheading */}
-          <p className={`mb-4 text-xl font-light md:text-2xl lg:text-3xl ${getSubtitleColor()}`}>
+          <p
+            className={`mb-4 text-xl font-light md:text-2xl lg:text-3xl ${getSubtitleColor()}`}
+          >
             Celestial Jewelry & Accessories
           </p>
 
           {/* Description */}
-          <p className={`mx-auto mb-12 max-w-3xl text-lg leading-relaxed md:text-xl ${getDescriptionColor()}`}>
+          <p
+            className={`mx-auto mb-12 max-w-3xl text-lg leading-relaxed md:text-xl ${getDescriptionColor()}`}
+          >
             Discover our unique collection of tastefully designed accessories
             inspired by the eternal dance between the sun and moon. Experience
             our revolutionary color gradient sorting that mirrors the celestial
-            cycles from sunrise to moonset.
+            cycles from sunrise to moonrise.
           </p>
 
           {/* CTA Buttons */}

@@ -47,51 +47,23 @@ const featuredProducts = [
 ]
 
 export function FeaturedProducts() {
-  const { themeMode } = useTheme()
+  const { isDark } = useTheme()
 
   const getSectionGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-orange-50 to-yellow-50'
-      case 'sunset':
-        return 'from-orange-50 to-red-50'
-      case 'moonrise':
-        return 'from-purple-50 to-blue-50'
-      case 'moonset':
-        return 'from-gray-100 to-gray-50'
-      default:
-        return 'from-orange-50 to-yellow-50'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark ? 'from-purple-50 to-blue-50' : 'from-orange-50 to-yellow-50'
   }
 
   const getAccentColor = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'text-orange-600'
-      case 'sunset':
-        return 'text-red-600'
-      case 'moonrise':
-        return 'text-purple-600'
-      case 'moonset':
-        return 'text-gray-600'
-      default:
-        return 'text-orange-600'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark ? 'text-purple-600' : 'text-orange-600'
   }
 
   const getButtonGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-orange-500 to-yellow-500'
-      case 'sunset':
-        return 'from-red-600 to-orange-600'
-      case 'moonrise':
-        return 'from-purple-600 to-blue-600'
-      case 'moonset':
-        return 'from-gray-600 to-gray-700'
-      default:
-        return 'from-orange-500 to-yellow-500'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-purple-600 to-blue-600'
+      : 'from-orange-500 to-yellow-500'
   }
 
   return (

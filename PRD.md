@@ -141,7 +141,7 @@ This is a living document, fostering collaboration, accountability, and clarity 
         "id": "feat\_008",  
         "name": "Unique Product Color Gradient Sorting",  
         "priority": "MUST",  
-        "description": "Enable customers to sort products in the marketplace based on color, presenting them in a beautiful ascending or descending gradient from sunrise to sunset to moonrise to moonset, reflecting the brand's aesthetic.",  
+        "description": "Enable customers to sort products in the marketplace based on color, presenting them in a beautiful ascending or descending gradient from sunrise to moonrise, reflecting the brand's aesthetic.",  
         "linked\_objective\_id": "Brand Establishment",  
         "status": "Defined"  
       },  
@@ -190,7 +190,7 @@ Link to example design artifacts.
   2. Ensure robust mobile responsiveness across all screen sizes and orientations.  
   3. Interactive elements (buttons, links, sliders) must have adequate touch target sizes and clear visual feedback.  
   4. Navigation should be intuitive and consistent across the site.  
-  5. **Dynamic Light/Dark Mode:** The light mode and dark mode will be controlled by a slider, dynamically changing across multiple color gradients for background and font colors. These gradients will visually represent the progression from sunrise to sunset, and moonrise to moonset, aligning with the "LunaSolscape" brand aesthetic. Color transitions will be smooth and meet accessibility contrast standards at all stages.
+  5. **Dynamic Light/Dark Mode:** The light mode and dark mode will be controlled by a toggle, dynamically changing color gradients for background and font colors. Light mode uses the sunrise color palette (pink/orange/yellow), while dark mode uses the moonrise color palette (blue/purple/indigo), aligning with the "LunaSolscape" brand aesthetic. Color transitions will be smooth and meet accessibility contrast standards at all stages.
 
 ## **6\. Technical & System Requirements (The "How" \- Engineering)**
 
@@ -200,7 +200,7 @@ Link to example design artifacts.
   1. [Next.js](https://nextjs.org/docs) (latest version preferred for developer community support) utilizing React for UI components. UI blocks and components will leverage [TailwindCSS v4.1](https://tailwindcss.com/docs/installation), [Flowbite](https://flowbite.com/docs/getting-started/introduction/), and Tailwind Plus for rapid and consistent development using free and open-source templates from established players like [Vercel's Next.js examples](https://github.com/vercel/next.js/tree/canary/examples) or Payload CMS templates.  
   * **Backend & Admin:** A robust backend will be developed, potentially utilizing an open-source headless CMS like [Payload CMS](https://payloadcms.com/docs) ([GitHub Repository](https://github.com/payloadcms/payload)) for efficient content and product catalog management (features 4.3.4, 4.3.6, 4.3.7). This will provide a flexible API layer and an intuitive admin dashboard for sales and branding managers.  
   * **Database:** SQL database (e.g., PostgreSQL, MySQL) for core e-commerce data.  
-  * **Dynamic Theme Implementation:** Frontend will implement logic for the light/dark mode slider, dynamically applying CSS gradients based on user selection, reflecting sunrise, sunset, moonrise, and moonset color palettes. Search for examples online.
+  * **Dynamic Theme Implementation:** Frontend will implement logic for the light/dark mode toggle, dynamically applying CSS gradients based on user selection. Light mode uses sunrise color palette, dark mode uses moonrise color palette.
 * **6.2. Key Integrations & APIs:**  
   * **Payment Gateways:** [Stripe](https://stripe.com/docs), [PayPal](https://developer.paypal.com/docs/), and other globally supported providers.  
   * **Shipping APIs:** Major carriers like [FedEx Developer Resources](https://developer.fedex.com/api/en-us/home.html), DHL Express API, [USPS Web Tools](https://www.usps.com/business/web-tools-apis/welcome.htm) for automated tracking.  

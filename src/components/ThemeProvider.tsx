@@ -7,35 +7,28 @@ import {
   useEffect,
   useState,
 } from 'react'
+import { getThemeColors } from '@/lib/colors/theme-mapper'
 
-type Theme = 'light' | 'dark' | 'system'
-type ThemeMode = 'sunrise' | 'sunset' | 'moonrise' | 'moonset'
+export type Theme = 'light' | 'dark' | 'system'
 
 interface ThemeContextType {
   theme: Theme
-  themeMode: ThemeMode
   setTheme: (theme: Theme) => void
-  setThemeMode: (mode: ThemeMode) => void
   isDark: boolean
+  colors: ReturnType<typeof getThemeColors>
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('system')
-  const [themeMode, setThemeMode] = useState<ThemeMode>('sunrise')
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') as Theme
-    const savedMode = localStorage.getItem('themeMode') as ThemeMode
 
     if (savedTheme) {
       setTheme(savedTheme)
-    }
-
-    if (savedMode) {
-      setThemeMode(savedMode)
     }
   }, [])
 
@@ -60,30 +53,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     if (shouldBeDark) {
       root.classList.add('dark')
+      root.classList.add('theme-moonrise')
+      root.classList.remove('theme-sunrise')
     } else {
       root.classList.add('light')
+      root.classList.add('theme-sunrise')
+      root.classList.remove('theme-moonrise')
     }
-
-    // Apply theme mode classes
-    root.classList.remove(
-      'theme-sunrise',
-      'theme-sunset',
-      'theme-moonrise',
-      'theme-moonset'
-    )
-    root.classList.add(`theme-${themeMode}`)
 
     // Save to localStorage
     localStorage.setItem('theme', theme)
-    localStorage.setItem('themeMode', themeMode)
-  }, [theme, themeMode])
+  }, [theme])
+
+  // Use sunrise palette for light mode, moonrise for dark mode
+  const colors = getThemeColors(isDark)
 
   const value: ThemeContextType = {
     theme,
-    themeMode,
     setTheme,
-    setThemeMode,
     isDark,
+    colors,
   }
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

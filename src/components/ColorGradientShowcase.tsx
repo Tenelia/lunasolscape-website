@@ -19,40 +19,22 @@ type SortDirection = 'asc' | 'desc'
 
 export function ColorGradientShowcase() {
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
-  const { themeMode } = useTheme()
+  const { isDark } = useTheme()
 
   const sortedProducts = [...mockProducts].sort((a, b) => {
     return sortDirection === 'asc' ? a.hue - b.hue : b.hue - a.hue
   })
 
   const getSectionGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-50 to-orange-50'
-      case 'sunset':
-        return 'from-red-50 to-orange-50'
-      case 'moonrise':
-        return 'from-blue-50 to-purple-50'
-      case 'moonset':
-        return 'from-gray-50 to-gray-100'
-      default:
-        return 'from-pink-50 to-orange-50'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark ? 'from-blue-50 to-purple-50' : 'from-pink-50 to-orange-50'
   }
 
   const getButtonGradient = () => {
-    switch (themeMode) {
-      case 'sunrise':
-        return 'from-pink-500 to-orange-500'
-      case 'sunset':
-        return 'from-red-600 to-orange-600'
-      case 'moonrise':
-        return 'from-blue-600 to-purple-600'
-      case 'moonset':
-        return 'from-gray-600 to-gray-700'
-      default:
-        return 'from-pink-500 to-orange-500'
-    }
+    // Light mode: sunrise palette, Dark mode: moonrise palette
+    return isDark
+      ? 'from-blue-600 to-purple-600'
+      : 'from-pink-500 to-orange-500'
   }
 
   return (
@@ -67,8 +49,7 @@ export function ColorGradientShowcase() {
           </h2>
           <p className='mx-auto mb-8 max-w-3xl text-xl text-gray-600 dark:text-gray-300'>
             Our revolutionary feature allows you to browse products organized by
-            color, creating a visual journey from sunrise to sunset, moonrise to
-            moonset.
+            color, creating a visual journey from sunrise to moonrise.
           </p>
 
           {/* Sorting Controls */}
@@ -84,7 +65,7 @@ export function ColorGradientShowcase() {
                   : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
               }`}
             >
-              🌅 Sunrise to Sunset
+              🌅 Sunrise to Moonrise
             </button>
             <button
               onClick={() => setSortDirection('desc')}
@@ -94,7 +75,7 @@ export function ColorGradientShowcase() {
                   : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
               }`}
             >
-              🌙 Moonset to Moonrise
+              🌙 Moonrise to Sunrise
             </button>
           </div>
         </div>

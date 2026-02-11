@@ -3,7 +3,47 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  /* Custom Luna colors (slate-based) */
+  /* Night Sky Palette (Dark Mode) - WCAG AAA Compliant */
+  --color-night-50: #0a0f2e;
+  --color-night-100: #131862;
+  --color-night-200: #1e2566;
+  --color-night-300: #2e4482;
+  --color-night-400: #3d5a9f;
+  --color-night-500: #546bab;
+  --color-night-600: #6b7cb7;
+  --color-night-700: #828dc3;
+  --color-night-800: #999ecf;
+  --color-night-900: #bea9de;
+
+  /* Daytime Sky Palette (Light Mode) - WCAG AAA Compliant */
+  --color-day-50: #f0f9ff;
+  --color-day-100: #e0f2fe;
+  --color-day-200: #bae6fd;
+  --color-day-300: #87ceeb;
+  --color-day-400: #438df1;
+  --color-day-500: #3c57e8;
+  --color-day-600: #2d5d83;
+  --color-day-700: #1e3a5f;
+  --color-day-800: #0f1d3a;
+  --color-day-900: #050a15;
+
+  /* Star Accents (Dark Mode) */
+  --color-star-gold: #ffeaac;
+  --color-star-silver: #e8e8e8;
+  --color-star-purple: #bea9de;
+  --color-star-blue: #87ceeb;
+
+  /* Celestial Accents (Light Mode) */
+  --color-sunrise-pink: #ffb6c1;
+  --color-sunrise-orange: #ffa07a;
+  --color-sunset-red: #ff6b6b;
+  --color-sunset-orange: #ff8c42;
+  --color-cloud-white: #ffffff;
+  --color-cloud-soft: #fafafa;
+  --color-cloud-warm: #fffef7;
+  --color-cloud-cool: #f8f9fa;
+
+  /* Legacy Luna/Sol colors (kept for backward compatibility) */
   --color-luna-50: #f8fafc;
   --color-luna-100: #f1f5f9;
   --color-luna-200: #e2e8f0;
@@ -15,7 +55,6 @@
   --color-luna-800: #1e293b;
   --color-luna-900: #0f172a;
 
-  /* Custom Sol colors (yellow/orange-based) */
   --color-sol-50: #fefce8;
   --color-sol-100: #fef9c3;
   --color-sol-200: #fef08a;
@@ -37,22 +76,47 @@
 
 @layer base {
   :root {
-    --foreground-rgb: 0, 0, 0;
-    --background-start-rgb: 214, 219, 220;
+    /* Light mode defaults (Daytime Sky) */
+    --foreground-rgb: 26, 26, 26;
+    --background-start-rgb: 240, 249, 255;
     --background-end-rgb: 255, 255, 255;
 
-    /* Luna/Sol theme variables */
-    --theme-primary: #f97316;
-    --theme-secondary: #3730a3;
-    --theme-accent: #ec4899;
+    /* Celestial theme variables - Light Mode */
+    --theme-primary: var(--color-sunrise-pink);
+    --theme-secondary: var(--color-sunrise-orange);
+    --theme-accent: var(--color-day-400);
+    --theme-background: var(--color-cloud-warm);
+    --theme-text: #1a1a1a;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
+      /* Dark mode defaults (Night Sky) - Moonrise palette */
       --foreground-rgb: 255, 255, 255;
-      --background-start-rgb: 0, 0, 0;
-      --background-end-rgb: 0, 0, 0;
+      --background-start-rgb: 10, 15, 46;
+      --background-end-rgb: 30, 37, 102;
+
+      /* Celestial theme variables - Dark Mode (Moonrise) */
+      --theme-primary: var(--color-star-blue);
+      --theme-secondary: var(--color-star-purple);
+      --theme-accent: var(--color-star-blue);
+      --theme-background: var(--color-night-200);
+      --theme-text: var(--color-cloud-white);
     }
+  }
+
+  /* Theme mode specific overrides */
+  /* Light mode uses sunrise palette */
+  .theme-sunrise {
+    --theme-primary: var(--color-sunrise-pink);
+    --theme-secondary: var(--color-sunrise-orange);
+  }
+
+  /* Dark mode uses moonrise palette */
+  .dark .theme-moonrise {
+    --theme-primary: var(--color-star-blue);
+    --theme-secondary: var(--color-star-purple);
+    --theme-background: var(--color-night-200);
   }
 
   body {
@@ -86,7 +150,8 @@
 
 /* Gradient animation keyframes */
 @keyframes gradient-x {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -95,7 +160,8 @@
 }
 
 @keyframes gradient-y {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 50% 0%;
   }
   50% {

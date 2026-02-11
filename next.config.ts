@@ -24,13 +24,19 @@ const nextConfig: NextConfig = {
     }
     return config
   },
+  // Disable Next.js caching when using Payload Cloud
+  // Remove these if hosting outside Payload Cloud
+  ...(process.env.PAYLOAD_CLOUD === 'true' && {
+    onDemandRevalidation: {
+      maxDuration: 60,
+    },
+  }),
 }
 
-// Only apply Payload wrapper if DATABASE_URI is available and we're not skipping Payload build
-// This allows the app to build and run without Payload CMS for static deployment
+// Apply Payload wrapper if DATABASE_URI is available
+// This allows the app to build and run with Payload CMS
 const shouldUsePayload = 
   process.env.DATABASE_URI && 
-  !process.env.SKIP_PAYLOAD_BUILD && 
-  process.env.NODE_ENV !== 'production'
+  !process.env.SKIP_PAYLOAD_BUILD
 
 export default shouldUsePayload ? withPayload(nextConfig) : nextConfig
