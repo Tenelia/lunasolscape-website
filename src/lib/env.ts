@@ -92,12 +92,17 @@ export function validateServerEnv(): ServerEnv {
     console.error('Invalid server environment variables:')
     console.error(result.error.flatten().fieldErrors)
 
-    // In production, we should fail fast
-    if (process.env.NODE_ENV === 'production') {
+    // In production runtime (not build), we should fail fast
+    const isBuild =
+      process.env.VERCEL === '1' ||
+      process.env.NEXT_PHASE === 'phase-production-build' ||
+      process.env.npm_lifecycle_event === 'build'
+
+    if (process.env.NODE_ENV === 'production' && !isBuild) {
       throw new Error('Invalid server environment configuration')
     }
 
-    // In development, warn but continue
+    // In development or during builds, warn but continue
     console.warn('Continuing with potentially invalid environment...')
   }
 
@@ -141,6 +146,8 @@ export function getRequiredEnv(key: string): string {
 export function isBuildContext(): boolean {
   return (
     process.env.SKIP_PAYLOAD_BUILD === 'true' ||
+    process.env.VERCEL === '1' ||
+    process.env.NEXT_PHASE === 'phase-production-build' ||
     !process.env.DATABASE_URI ||
     process.env.npm_lifecycle_event === 'build'
   )

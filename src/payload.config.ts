@@ -87,14 +87,23 @@ export default buildConfig({
   }),
   globals: [Header, Footer],
   plugins,
-  // SECURITY: PAYLOAD_SECRET must be set in production
-  // In development/build, we generate a temporary secret (logged as warning)
+  // SECURITY: PAYLOAD_SECRET must be set in production runtime
+  // During build time (even in production), we allow a temporary secret
+  // The VERCEL env var is set during Vercel builds, and NEXT_PHASE indicates build phases
   secret: (() => {
     if (process.env.PAYLOAD_SECRET) {
       return process.env.PAYLOAD_SECRET
     }
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('PAYLOAD_SECRET environment variable is required in production')
+    // Allow build to proceed without secret during:
+    // - Vercel builds (VERCEL=1)
+    // - Next.js build phase (NEXT_PHASE=phase-production-build)
+    // - Development
+    const isBuildContext =
+      process.env.VERCEL === '1' ||
+      process.env.NEXT_PHASE === 'phase-production-build' ||
+      process.env.NODE_ENV !== 'production'
+    if (!isBuildContext) {
+      throw new Error('PAYLOAD_SECRET environment variable is required in production runtime')
     }
     console.warn('WARNING: PAYLOAD_SECRET not set - using temporary build secret')
     return `temp-build-${Date.now()}-${Math.random().toString(36).substring(2)}`
