@@ -2,7 +2,7 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 
 interface PayloadCache {
-  promise: Promise<ReturnType<typeof getPayload>> | null
+  promise: ReturnType<typeof getPayload> | null
 }
 
 declare global {

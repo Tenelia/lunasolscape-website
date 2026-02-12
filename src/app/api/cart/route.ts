@@ -92,17 +92,15 @@ export async function POST(request: Request) {
     }
 
     // Add item to cart
-    const existingItemIndex = (cart.items || []).findIndex(
-      (item: { product?: number | { id: number }; id?: string | null }) => {
-        const itemProductId =
-          typeof item.product === 'number'
-            ? String(item.product)
-            : typeof item.product === 'object' && item.product?.id
-              ? String(item.product.id)
-              : null
-        return itemProductId === productId
-      }
-    )
+    const existingItemIndex = (cart.items || []).findIndex((item) => {
+      const itemProductId =
+        typeof item.product === 'number'
+          ? String(item.product)
+          : typeof item.product === 'object' && item.product?.id != null
+            ? String((item.product as { id: number }).id)
+            : null
+      return itemProductId === productId
+    })
 
     const updatedItems = [...(cart.items || [])]
 

@@ -2,9 +2,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
 import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-12-18.acacia',
-})
+function getStripe(): Stripe {
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!key) {
+    throw new Error('STRIPE_SECRET_KEY is not set')
+  }
+  return new Stripe(key, { apiVersion: '2025-08-27.basil' })
+}
 
 export async function POST(request: NextRequest) {
   const body = await request.text()
@@ -17,6 +21,7 @@ export async function POST(request: NextRequest) {
   let event: Stripe.Event
 
   try {
+    const stripe = getStripe()
     event = stripe.webhooks.constructEvent(
       body,
       signature,
@@ -52,7 +57,7 @@ export async function POST(request: NextRequest) {
             collection: 'transactions',
             id: transaction.id,
             data: {
-              status: 'completed',
+              status: 'succeeded',
             },
           })
 

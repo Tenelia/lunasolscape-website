@@ -54,9 +54,9 @@ export async function POST(request: NextRequest) {
       data: {
         customer: cart.customer || undefined,
         items,
-        total,
-        status: 'pending',
-        transaction: transaction.id,
+        amount: total,
+        status: 'processing',
+        transactions: [transaction.id],
         shippingAddress: shippingAddress || {},
       },
     })
