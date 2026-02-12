@@ -7,10 +7,11 @@ export function Footer() {
   const { isDark } = useTheme()
 
   const getAccentGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-yellow-500 to-pink-500'
+      : 'from-amber-600 to-pink-600'
   }
 
   const quickLinks = [

@@ -45,10 +45,11 @@ export default function ProfilePage() {
   })
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const handleInputChange = (field: string, value: string | boolean) => {
@@ -162,7 +163,7 @@ export default function ProfilePage() {
                               onChange={e =>
                                 handleInputChange('name', e.target.value)
                               }
-                              className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                              className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             />
                           ) : (
                             <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -182,7 +183,7 @@ export default function ProfilePage() {
                               onChange={e =>
                                 handleInputChange('phone', e.target.value)
                               }
-                              className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                              className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             />
                           ) : (
                             <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -212,7 +213,7 @@ export default function ProfilePage() {
                                   e.target.value
                                 )
                               }
-                              className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                              className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             />
                           ) : (
                             <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -236,7 +237,7 @@ export default function ProfilePage() {
                                     e.target.value
                                   )
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             ) : (
                               <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -259,7 +260,7 @@ export default function ProfilePage() {
                                     e.target.value
                                   )
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             ) : (
                               <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -284,7 +285,7 @@ export default function ProfilePage() {
                                     e.target.value
                                   )
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             ) : (
                               <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>
@@ -307,7 +308,7 @@ export default function ProfilePage() {
                                     e.target.value
                                   )
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             ) : (
                               <p className='mt-1 text-sm text-gray-900 dark:text-gray-100'>

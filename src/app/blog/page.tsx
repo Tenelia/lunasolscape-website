@@ -94,10 +94,11 @@ export default function BlogPage() {
   const { isDark } = useTheme()
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const filteredPosts = blogPosts.filter(post => {
@@ -123,7 +124,7 @@ export default function BlogPage() {
             <h1 className='mb-4 text-4xl font-bold text-gray-900 md:text-5xl dark:text-white'>
               The LunaSolscape Blog
             </h1>
-            <p className='mx-auto max-w-3xl text-xl text-gray-600 dark:text-gray-300'>
+            <p className='mx-auto max-w-3xl text-xl text-gray-800 dark:text-gray-300'>
               Discover the stories behind our celestial collections, styling
               tips, and insights into the world of sustainable jewelry.
             </p>
@@ -139,10 +140,10 @@ export default function BlogPage() {
                   placeholder='Search articles...'
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  className='w-full rounded-lg border border-gray-300 bg-white px-4 py-3 pl-12 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
+                  className='w-full rounded-lg border border-gray-400 bg-white px-4 py-3 pl-12 text-gray-900 placeholder-gray-600 focus:ring-2 focus:ring-orange-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
                 />
                 <svg
-                  className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 transform text-gray-400'
+                  className='absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 transform text-gray-600 dark:text-gray-400'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -167,7 +168,7 @@ export default function BlogPage() {
                     className={`rounded-lg px-4 py-2 font-medium transition-all duration-300 ${
                       selectedCategory === category
                         ? `bg-gradient-to-r ${getThemeGradient()} text-white shadow-md`
-                        : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                        : 'border border-gray-400 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                     }`}
                   >
                     {category}
@@ -189,7 +190,7 @@ export default function BlogPage() {
                 <div className='relative overflow-hidden'>
                   <div className='flex h-48 w-full items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600'>
                     <svg
-                      className='h-16 w-16 text-gray-400'
+                      className='h-16 w-16 text-gray-600 dark:text-gray-400'
                       fill='none'
                       stroke='currentColor'
                       viewBox='0 0 24 24'
@@ -214,7 +215,7 @@ export default function BlogPage() {
                 {/* Content */}
                 <div className='p-6'>
                   {/* Meta Information */}
-                  <div className='mb-3 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400'>
+                  <div className='mb-3 flex items-center justify-between text-sm text-gray-700 dark:text-gray-400'>
                     <span>{post.author}</span>
                     <span>{post.readTime}</span>
                   </div>
@@ -225,7 +226,7 @@ export default function BlogPage() {
                   </h2>
 
                   {/* Excerpt */}
-                  <p className='mb-4 line-clamp-3 text-gray-600 dark:text-gray-300'>
+                  <p className='mb-4 line-clamp-3 text-gray-800 dark:text-gray-300'>
                     {post.excerpt}
                   </p>
 
@@ -234,7 +235,7 @@ export default function BlogPage() {
                     {post.tags.slice(0, 3).map(tag => (
                       <span
                         key={tag}
-                        className='rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-400'
+                        className='rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-800 dark:bg-gray-700 dark:text-gray-400'
                       >
                         #{tag}
                       </span>
@@ -243,7 +244,7 @@ export default function BlogPage() {
 
                   {/* Footer */}
                   <div className='flex items-center justify-between'>
-                    <span className='text-sm text-gray-500 dark:text-gray-400'>
+                    <span className='text-sm text-gray-700 dark:text-gray-400'>
                       {new Date(post.date).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
@@ -280,7 +281,7 @@ export default function BlogPage() {
           {filteredPosts.length === 0 && (
             <div className='py-12 text-center'>
               <svg
-                className='mx-auto mb-4 h-16 w-16 text-gray-400'
+                className='mx-auto mb-4 h-16 w-16 text-gray-600 dark:text-gray-400'
                 fill='none'
                 stroke='currentColor'
                 viewBox='0 0 24 24'
@@ -295,7 +296,7 @@ export default function BlogPage() {
               <h3 className='mb-2 text-lg font-medium text-gray-900 dark:text-white'>
                 No articles found
               </h3>
-              <p className='mb-4 text-gray-600 dark:text-gray-400'>
+              <p className='mb-4 text-gray-800 dark:text-gray-400'>
                 Try adjusting your search or filter criteria.
               </p>
               <button

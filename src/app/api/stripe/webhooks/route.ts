@@ -2,6 +2,46 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
 import Stripe from 'stripe'
 
+/**
+ * Idempotency handling for Stripe webhooks
+ * Per Stripe best practices: https://docs.stripe.com/api/idempotent_requests
+ *
+ * In production, replace this with Redis or database storage for:
+ * - Persistence across deployments
+ * - Multi-instance support
+ * - Proper TTL management
+ */
+interface ProcessedEvent {
+  timestamp: number
+}
+
+const processedEvents = new Map<string, ProcessedEvent>()
+const EVENT_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours (matches Stripe's retention)
+
+// Cleanup old events periodically
+function cleanupOldEvents(): void {
+  const now = Date.now()
+  for (const [eventId, data] of processedEvents.entries()) {
+    if (now - data.timestamp > EVENT_TTL_MS) {
+      processedEvents.delete(eventId)
+    }
+  }
+}
+
+// Check if event was already processed
+function isEventProcessed(eventId: string): boolean {
+  return processedEvents.has(eventId)
+}
+
+// Mark event as processed
+function markEventProcessed(eventId: string): void {
+  processedEvents.set(eventId, { timestamp: Date.now() })
+  // Cleanup every 100 events to prevent memory growth
+  if (processedEvents.size % 100 === 0) {
+    cleanupOldEvents()
+  }
+}
+
 function getStripe(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY
   if (!key) {
@@ -30,6 +70,16 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     console.error('Webhook signature verification failed:', err)
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
+  }
+
+  // Idempotency check: skip if event was already processed
+  // This prevents duplicate processing from webhook retries
+  if (isEventProcessed(event.id)) {
+    return NextResponse.json({
+      received: true,
+      duplicate: true,
+      message: 'Event already processed',
+    })
   }
 
   const payload = await getPayloadClient()
@@ -112,7 +162,10 @@ export async function POST(request: NextRequest) {
         console.log(`Unhandled event type: ${event.type}`)
     }
 
-    return NextResponse.json({ received: true })
+    // Mark event as processed after successful handling
+    markEventProcessed(event.id)
+
+    return NextResponse.json({ received: true, eventId: event.id })
   } catch (error) {
     // Log error for debugging (in production, use proper logging service)
     if (process.env.NODE_ENV === 'development') {

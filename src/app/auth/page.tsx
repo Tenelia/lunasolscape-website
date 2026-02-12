@@ -17,10 +17,11 @@ export default function AuthPage() {
   const { isDark } = useTheme()
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -54,7 +55,7 @@ export default function AuthPage() {
             <h2 className='mt-6 text-center text-3xl font-bold tracking-tight text-gray-900 dark:text-white'>
               {isLogin ? 'Sign in to your account' : 'Create your account'}
             </h2>
-            <p className='mt-2 text-center text-sm text-gray-600 dark:text-gray-400'>
+            <p className='mt-2 text-center text-sm text-gray-800 dark:text-gray-400'>
               {isLogin
                 ? "Don't have an account? "
                 : 'Already have an account? '}
@@ -79,7 +80,7 @@ export default function AuthPage() {
                     name='name'
                     type='text'
                     required={!isLogin}
-                    className='relative block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
+                    className='relative block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 placeholder-gray-600 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
                     placeholder='Full name'
                     value={formData.name}
                     onChange={handleInputChange}
@@ -97,7 +98,7 @@ export default function AuthPage() {
                   type='email'
                   autoComplete='email'
                   required
-                  className='relative block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
+                  className='relative block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 placeholder-gray-600 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
                   placeholder='Email address'
                   value={formData.email}
                   onChange={handleInputChange}
@@ -114,7 +115,7 @@ export default function AuthPage() {
                   type='password'
                   autoComplete={isLogin ? 'current-password' : 'new-password'}
                   required
-                  className='relative block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
+                  className='relative block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 placeholder-gray-600 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
                   placeholder='Password'
                   value={formData.password}
                   onChange={handleInputChange}
@@ -132,7 +133,7 @@ export default function AuthPage() {
                     type='password'
                     autoComplete='new-password'
                     required={!isLogin}
-                    className='relative block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
+                    className='relative block w-full rounded-md border border-gray-400 px-3 py-2 text-gray-900 placeholder-gray-600 focus:z-10 focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400'
                     placeholder='Confirm password'
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
@@ -181,10 +182,10 @@ export default function AuthPage() {
             <div className='mt-6'>
               <div className='relative'>
                 <div className='absolute inset-0 flex items-center'>
-                  <div className='w-full border-t border-gray-300 dark:border-gray-600' />
+                  <div className='w-full border-t border-gray-400 dark:border-gray-600' />
                 </div>
                 <div className='relative flex justify-center text-sm'>
-                  <span className='bg-gray-50 px-2 text-gray-500 dark:bg-gray-900 dark:text-gray-400'>
+                  <span className='bg-gray-50 px-2 text-gray-700 dark:bg-gray-900 dark:text-gray-400'>
                     Or continue with
                   </span>
                 </div>
@@ -194,7 +195,7 @@ export default function AuthPage() {
                 <button
                   type='button'
                   onClick={handleSSOLogin}
-                  className='inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-500 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                  className='inline-flex w-full justify-center rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 >
                   <svg
                     className='h-5 w-5'
@@ -209,7 +210,7 @@ export default function AuthPage() {
                 <button
                   type='button'
                   onClick={handleSSOLogin}
-                  className='inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-500 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                  className='inline-flex w-full justify-center rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 >
                   <svg
                     className='h-5 w-5'
@@ -226,7 +227,7 @@ export default function AuthPage() {
                 <button
                   type='button'
                   onClick={handleSSOLogin}
-                  className='inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-500 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                  className='inline-flex w-full justify-center rounded-md border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 >
                   <svg
                     className='h-5 w-5'

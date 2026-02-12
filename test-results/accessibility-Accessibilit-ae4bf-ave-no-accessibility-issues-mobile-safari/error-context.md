@@ -1,0 +1,441 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link "LunaSolscape" [ref=e6]:
+          - /url: /
+          - generic [ref=e8]: LunaSolscape
+        - button "Toggle navigation menu" [ref=e10]:
+          - img [ref=e11]
+    - main [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - heading "Our Collections" [level=1] [ref=e16]
+          - paragraph [ref=e17]: Discover our curated selection of celestial-inspired jewelry and accessories, sorted by our unique color gradient system.
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - textbox "Search products" [ref=e21]:
+              - /placeholder: Search products...
+            - img [ref=e22]
+          - combobox "Filter by category" [ref=e24]:
+            - option "All Categories" [selected]
+            - option "Necklaces"
+            - option "Earrings"
+            - option "Rings"
+            - option "Bracelets"
+            - option "Sets"
+          - combobox "Filter by price range" [ref=e25]:
+            - option "All Prices" [selected]
+            - option "Under $100"
+            - option "$100 - $200"
+            - option "Over $200"
+          - combobox "Sort products by" [ref=e26]:
+            - option "Featured" [selected]
+            - option "🌅 Color Gradient"
+            - option "Name A-Z"
+            - 'option "Price: Low to High"'
+            - 'option "Price: High to Low"'
+            - option "Top Rated"
+        - paragraph [ref=e28]: Showing 10 of 10 products
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - link "Luna Crescent Necklace":
+                - /url: /products/1
+                - img "Luna Crescent Necklace" [ref=e32]
+              - button "Add to wishlist" [ref=e33]:
+                - img [ref=e34]
+              - button "Quick Add" [ref=e37]
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - generic [ref=e40]: Necklaces
+                - generic [ref=e41]: Celestial Crafts
+              - link "Luna Crescent Necklace" [ref=e42]:
+                - /url: /products/1
+                - heading "Luna Crescent Necklace" [level=3] [ref=e43]
+              - generic [ref=e44]:
+                - generic [ref=e45]:
+                  - generic [ref=e46]: ★
+                  - generic [ref=e47]: ★
+                  - generic [ref=e48]: ★
+                  - generic [ref=e49]: ★
+                  - generic [ref=e50]: ★
+                - generic [ref=e51]: (124)
+              - generic [ref=e52]:
+                - generic [ref=e53]: "Colors:"
+                - generic "silver" [ref=e54]
+                - generic "white" [ref=e55]
+              - generic [ref=e57]:
+                - text: $89.99
+                - generic [ref=e58]: Luna Collection
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - link "Sol Radiance Earrings":
+                - /url: /products/2
+                - img "Sol Radiance Earrings" [ref=e61]
+              - button "Add to wishlist" [ref=e62]:
+                - img [ref=e63]
+              - button "Quick Add" [ref=e66]
+            - generic [ref=e67]:
+              - generic [ref=e68]:
+                - generic [ref=e69]: Earrings
+                - generic [ref=e70]: Solar Studio
+              - link "Sol Radiance Earrings" [ref=e71]:
+                - /url: /products/2
+                - heading "Sol Radiance Earrings" [level=3] [ref=e72]
+              - generic [ref=e73]:
+                - generic [ref=e74]:
+                  - generic [ref=e75]: ★
+                  - generic [ref=e76]: ★
+                  - generic [ref=e77]: ★
+                  - generic [ref=e78]: ★
+                  - generic [ref=e79]: ★
+                - generic [ref=e80]: (89)
+              - generic [ref=e81]:
+                - generic [ref=e82]: "Colors:"
+                - generic "gold" [ref=e83]
+                - generic "yellow" [ref=e84]
+                - generic "orange" [ref=e85]
+              - generic [ref=e87]:
+                - text: $156.50
+                - generic [ref=e88]: Sol Collection
+          - generic [ref=e89]:
+            - generic [ref=e90]:
+              - link "Stardust Rings Set":
+                - /url: /products/3
+                - img "Stardust Rings Set" [ref=e91]
+              - button "Add to wishlist" [ref=e92]:
+                - img [ref=e93]
+              - button "Quick Add" [ref=e96]
+            - generic [ref=e97]:
+              - generic [ref=e98]:
+                - generic [ref=e99]: Rings
+                - generic [ref=e100]: Cosmic Creations
+              - link "Stardust Rings Set" [ref=e101]:
+                - /url: /products/3
+                - heading "Stardust Rings Set" [level=3] [ref=e102]
+              - generic [ref=e103]:
+                - generic [ref=e104]:
+                  - generic [ref=e105]: ★
+                  - generic [ref=e106]: ★
+                  - generic [ref=e107]: ★
+                  - generic [ref=e108]: ★
+                  - generic [ref=e109]: ★
+                - generic [ref=e110]: (156)
+              - generic [ref=e111]:
+                - generic [ref=e112]: "Colors:"
+                - generic "silver" [ref=e113]
+                - generic "blue" [ref=e114]
+                - generic "purple" [ref=e115]
+              - generic [ref=e117]:
+                - text: $120.00
+                - generic [ref=e118]: Stellar Collection
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - link "Moonbeam Bracelet":
+                - /url: /products/4
+                - img "Moonbeam Bracelet" [ref=e121]
+              - button "Add to wishlist" [ref=e122]:
+                - img [ref=e123]
+              - generic [ref=e126]: Out of Stock
+            - generic [ref=e127]:
+              - generic [ref=e128]:
+                - generic [ref=e129]: Bracelets
+                - generic [ref=e130]: Luna Luxe
+              - link "Moonbeam Bracelet" [ref=e131]:
+                - /url: /products/4
+                - heading "Moonbeam Bracelet" [level=3] [ref=e132]
+              - generic [ref=e133]:
+                - generic [ref=e134]:
+                  - generic [ref=e135]: ★
+                  - generic [ref=e136]: ★
+                  - generic [ref=e137]: ★
+                  - generic [ref=e138]: ★
+                  - generic [ref=e139]: ★
+                - generic [ref=e140]: (203)
+              - generic [ref=e141]:
+                - generic [ref=e142]: "Colors:"
+                - generic "silver" [ref=e143]
+                - generic "gray" [ref=e144]
+              - generic [ref=e146]:
+                - text: $78.99
+                - generic [ref=e147]: Luna Collection
+          - generic [ref=e148]:
+            - generic [ref=e149]:
+              - link "Solar Flare Pendant":
+                - /url: /products/5
+                - img "Solar Flare Pendant" [ref=e150]
+              - button "Add to wishlist" [ref=e151]:
+                - img [ref=e152]
+              - button "Quick Add" [ref=e155]
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - generic [ref=e158]: Necklaces
+                - generic [ref=e159]: Solar Studio
+              - link "Solar Flare Pendant" [ref=e160]:
+                - /url: /products/5
+                - heading "Solar Flare Pendant" [level=3] [ref=e161]
+              - generic [ref=e162]:
+                - generic [ref=e163]:
+                  - generic [ref=e164]: ★
+                  - generic [ref=e165]: ★
+                  - generic [ref=e166]: ★
+                  - generic [ref=e167]: ★
+                  - generic [ref=e168]: ★
+                - generic [ref=e169]: (67)
+              - generic [ref=e170]:
+                - generic [ref=e171]: "Colors:"
+                - generic "gold" [ref=e172]
+                - generic "red" [ref=e173]
+                - generic "orange" [ref=e174]
+              - generic [ref=e176]:
+                - text: $199.99
+                - generic [ref=e177]: Sol Collection
+          - generic [ref=e178]:
+            - generic [ref=e179]:
+              - link "Celestial Harmony Set":
+                - /url: /products/6
+                - img "Celestial Harmony Set" [ref=e180]
+              - button "Add to wishlist" [ref=e181]:
+                - img [ref=e182]
+              - button "Quick Add" [ref=e185]
+            - generic [ref=e186]:
+              - generic [ref=e187]:
+                - generic [ref=e188]: Sets
+                - generic [ref=e189]: Harmony House
+              - link "Celestial Harmony Set" [ref=e190]:
+                - /url: /products/6
+                - heading "Celestial Harmony Set" [level=3] [ref=e191]
+              - generic [ref=e192]:
+                - generic [ref=e193]:
+                  - generic [ref=e194]: ★
+                  - generic [ref=e195]: ★
+                  - generic [ref=e196]: ★
+                  - generic [ref=e197]: ★
+                  - generic [ref=e198]: ★
+                - generic [ref=e199]: (42)
+              - generic [ref=e200]:
+                - generic [ref=e201]: "Colors:"
+                - generic "gold" [ref=e202]
+                - generic "silver" [ref=e203]
+              - generic [ref=e205]:
+                - text: $245.00
+                - generic [ref=e206]: Unity Collection
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - link "Dawn Ring":
+                - /url: /products/7
+                - img "Dawn Ring" [ref=e209]
+              - button "Add to wishlist" [ref=e210]:
+                - img [ref=e211]
+              - button "Quick Add" [ref=e214]
+            - generic [ref=e215]:
+              - generic [ref=e216]:
+                - generic [ref=e217]: Rings
+                - generic [ref=e218]: Dawn Designs
+              - link "Dawn Ring" [ref=e219]:
+                - /url: /products/7
+                - heading "Dawn Ring" [level=3] [ref=e220]
+              - generic [ref=e221]:
+                - generic [ref=e222]:
+                  - generic [ref=e223]: ★
+                  - generic [ref=e224]: ★
+                  - generic [ref=e225]: ★
+                  - generic [ref=e226]: ★
+                  - generic [ref=e227]: ★
+                - generic [ref=e228]: (78)
+              - generic [ref=e229]:
+                - generic [ref=e230]: "Colors:"
+                - generic "pink" [ref=e231]
+                - generic "rose" [ref=e232]
+                - generic "gold" [ref=e233]
+              - generic [ref=e235]:
+                - text: $89.00
+                - generic [ref=e236]: Sunrise Collection
+          - generic [ref=e237]:
+            - generic [ref=e238]:
+              - link "Midnight Bracelet":
+                - /url: /products/8
+                - img "Midnight Bracelet" [ref=e239]
+              - button "Add to wishlist" [ref=e240]:
+                - img [ref=e241]
+              - button "Quick Add" [ref=e244]
+            - generic [ref=e245]:
+              - generic [ref=e246]:
+                - generic [ref=e247]: Bracelets
+                - generic [ref=e248]: Night Sky
+              - link "Midnight Bracelet" [ref=e249]:
+                - /url: /products/8
+                - heading "Midnight Bracelet" [level=3] [ref=e250]
+              - generic [ref=e251]:
+                - generic [ref=e252]:
+                  - generic [ref=e253]: ★
+                  - generic [ref=e254]: ★
+                  - generic [ref=e255]: ★
+                  - generic [ref=e256]: ★
+                  - generic [ref=e257]: ★
+                - generic [ref=e258]: (92)
+              - generic [ref=e259]:
+                - generic [ref=e260]: "Colors:"
+                - generic "black" [ref=e261]
+                - generic "gray" [ref=e262]
+              - generic [ref=e264]:
+                - text: $99.00
+                - generic [ref=e265]: Midnight Collection
+          - generic [ref=e266]:
+            - generic [ref=e267]:
+              - link "Ocean Waves Earrings":
+                - /url: /products/9
+                - img "Ocean Waves Earrings" [ref=e268]
+              - button "Add to wishlist" [ref=e269]:
+                - img [ref=e270]
+              - button "Quick Add" [ref=e273]
+            - generic [ref=e274]:
+              - generic [ref=e275]:
+                - generic [ref=e276]: Earrings
+                - generic [ref=e277]: Aqua Arts
+              - link "Ocean Waves Earrings" [ref=e278]:
+                - /url: /products/9
+                - heading "Ocean Waves Earrings" [level=3] [ref=e279]
+              - generic [ref=e280]:
+                - generic [ref=e281]:
+                  - generic [ref=e282]: ★
+                  - generic [ref=e283]: ★
+                  - generic [ref=e284]: ★
+                  - generic [ref=e285]: ★
+                  - generic [ref=e286]: ★
+                - generic [ref=e287]: (134)
+              - generic [ref=e288]:
+                - generic [ref=e289]: "Colors:"
+                - generic "blue" [ref=e290]
+                - generic "green" [ref=e291]
+                - generic "teal" [ref=e292]
+              - generic [ref=e294]:
+                - text: $119.00
+                - generic [ref=e295]: Ocean Collection
+          - generic [ref=e296]:
+            - generic [ref=e297]:
+              - link "Forest Glow Necklace":
+                - /url: /products/10
+                - img "Forest Glow Necklace" [ref=e298]
+              - button "Add to wishlist" [ref=e299]:
+                - img [ref=e300]
+              - button "Quick Add" [ref=e303]
+            - generic [ref=e304]:
+              - generic [ref=e305]:
+                - generic [ref=e306]: Necklaces
+                - generic [ref=e307]: Earth Elements
+              - link "Forest Glow Necklace" [ref=e308]:
+                - /url: /products/10
+                - heading "Forest Glow Necklace" [level=3] [ref=e309]
+              - generic [ref=e310]:
+                - generic [ref=e311]:
+                  - generic [ref=e312]: ★
+                  - generic [ref=e313]: ★
+                  - generic [ref=e314]: ★
+                  - generic [ref=e315]: ★
+                  - generic [ref=e316]: ★
+                - generic [ref=e317]: (156)
+              - generic [ref=e318]:
+                - generic [ref=e319]: "Colors:"
+                - generic "green" [ref=e320]
+                - generic "brown" [ref=e321]
+              - generic [ref=e323]:
+                - text: $139.00
+                - generic [ref=e324]: Nature Collection
+    - contentinfo [ref=e325]:
+      - generic [ref=e328]:
+        - heading "Join the LunaSolscape Community" [level=3] [ref=e329]
+        - paragraph [ref=e330]: Be the first to discover new collections, exclusive offers, and celestial styling tips.
+        - generic [ref=e331]:
+          - textbox "Enter your email" [ref=e332]
+          - button "Subscribe" [ref=e333]
+      - generic [ref=e335]:
+        - generic [ref=e336]:
+          - link "LunaSolscape" [ref=e337]:
+            - /url: /
+            - generic [ref=e339]: LunaSolscape
+          - paragraph [ref=e340]: Celestial-inspired jewelry and accessories that celebrate the eternal dance between the sun, moon, and your unique style.
+          - generic [ref=e341]:
+            - link "Instagram" [ref=e342]:
+              - /url: "#"
+              - img [ref=e343]
+            - link "Facebook" [ref=e345]:
+              - /url: "#"
+              - img [ref=e346]
+            - link "Pinterest" [ref=e348]:
+              - /url: "#"
+              - img [ref=e349]
+            - link "TikTok" [ref=e351]:
+              - /url: "#"
+              - img [ref=e352]
+        - generic [ref=e354]:
+          - heading "Quick Links" [level=4] [ref=e355]
+          - list [ref=e356]:
+            - listitem [ref=e357]:
+              - link "Products" [ref=e358]:
+                - /url: /products
+            - listitem [ref=e359]:
+              - link "Collections" [ref=e360]:
+                - /url: /collections
+            - listitem [ref=e361]:
+              - link "About" [ref=e362]:
+                - /url: /about
+            - listitem [ref=e363]:
+              - link "Blog" [ref=e364]:
+                - /url: /blog
+            - listitem [ref=e365]:
+              - link "Contact" [ref=e366]:
+                - /url: /contact
+        - generic [ref=e367]:
+          - heading "Categories" [level=4] [ref=e368]
+          - list [ref=e369]:
+            - listitem [ref=e370]:
+              - link "Rings" [ref=e371]:
+                - /url: /products/rings
+            - listitem [ref=e372]:
+              - link "Necklaces" [ref=e373]:
+                - /url: /products/necklaces
+            - listitem [ref=e374]:
+              - link "Earrings" [ref=e375]:
+                - /url: /products/earrings
+            - listitem [ref=e376]:
+              - link "Bracelets" [ref=e377]:
+                - /url: /products/bracelets
+            - listitem [ref=e378]:
+              - link "Sets" [ref=e379]:
+                - /url: /products/sets
+        - generic [ref=e380]:
+          - heading "Support" [level=4] [ref=e381]
+          - list [ref=e382]:
+            - listitem [ref=e383]:
+              - link "Customer Service" [ref=e384]:
+                - /url: /support
+            - listitem [ref=e385]:
+              - link "Shipping Info" [ref=e386]:
+                - /url: /shipping
+            - listitem [ref=e387]:
+              - link "Returns" [ref=e388]:
+                - /url: /returns
+            - listitem [ref=e389]:
+              - link "Size Guide" [ref=e390]:
+                - /url: /size-guide
+            - listitem [ref=e391]:
+              - link "Care Instructions" [ref=e392]:
+                - /url: /care
+      - generic [ref=e395]:
+        - generic [ref=e396]: © 2025 LunaSolscape. All rights reserved.
+        - generic [ref=e397]:
+          - link "Privacy Policy" [ref=e398]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e399]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e400]:
+            - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e406] [cursor=pointer]:
+    - img [ref=e407]
+  - alert [ref=e412]
+```

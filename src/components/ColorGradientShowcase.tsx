@@ -31,10 +31,11 @@ export function ColorGradientShowcase() {
   }
 
   const getButtonGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-600 to-orange-600'
   }
 
   return (
@@ -47,7 +48,7 @@ export function ColorGradientShowcase() {
           <h2 className='mb-6 text-4xl font-bold text-gray-900 md:text-5xl dark:text-white'>
             Experience Color Gradient Sorting
           </h2>
-          <p className='mx-auto mb-8 max-w-3xl text-xl text-gray-600 dark:text-gray-300'>
+          <p className='mx-auto mb-8 max-w-3xl text-xl text-gray-800 dark:text-gray-300'>
             Our revolutionary feature allows you to browse products organized by
             color, creating a visual journey from sunrise to moonrise.
           </p>
@@ -62,7 +63,7 @@ export function ColorGradientShowcase() {
               className={`rounded-lg px-6 py-3 font-medium transition-all duration-300 ${
                 sortDirection === 'asc'
                   ? `bg-gradient-to-r ${getButtonGradient()} text-white shadow-lg`
-                  : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
+                  : 'border border-gray-400 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
               }`}
             >
               🌅 Sunrise to Moonrise
@@ -72,7 +73,7 @@ export function ColorGradientShowcase() {
               className={`rounded-lg px-6 py-3 font-medium transition-all duration-300 ${
                 sortDirection === 'desc'
                   ? `bg-gradient-to-r ${getButtonGradient()} text-white shadow-lg`
-                  : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
+                  : 'border border-gray-400 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
               }`}
             >
               🌙 Moonrise to Sunrise
@@ -83,7 +84,7 @@ export function ColorGradientShowcase() {
         {/* Color Gradient Bar */}
         <div className='mb-12'>
           <div className='h-4 rounded-full bg-gradient-to-r from-pink-500 via-blue-500 via-cyan-500 via-green-500 via-orange-500 via-purple-500 via-red-500 via-yellow-500 to-pink-500 shadow-lg'></div>
-          <div className='mt-2 flex justify-between text-sm text-gray-500 dark:text-gray-400'>
+          <div className='mt-2 flex justify-between text-sm text-gray-700 dark:text-gray-400'>
             <span>Pink</span>
             <span>Red</span>
             <span>Orange</span>
@@ -122,11 +123,11 @@ export function ColorGradientShowcase() {
                 </p>
                 <div className='mt-2 flex items-center justify-between'>
                   <div
-                    className='h-4 w-4 rounded-full border border-gray-300 dark:border-gray-600'
+                    className='h-4 w-4 rounded-full border border-gray-400 dark:border-gray-600'
                     style={{ backgroundColor: product.color }}
                     title={`Hue: ${product.hue}°`}
                   ></div>
-                  <span className='text-xs text-gray-500 dark:text-gray-400'>
+                    <span className='text-xs text-gray-700 dark:text-gray-400'>
                     {product.hue}°
                   </span>
                 </div>
@@ -137,7 +138,7 @@ export function ColorGradientShowcase() {
 
         {/* Call to Action */}
         <div className='mt-16 text-center'>
-          <p className='mb-6 text-lg text-gray-600 dark:text-gray-300'>
+          <p className='mb-6 text-lg text-gray-800 dark:text-gray-300'>
             This is just a preview. Our full collection features hundreds of
             pieces organized by this innovative color gradient system.
           </p>

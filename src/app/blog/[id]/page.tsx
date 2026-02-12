@@ -175,10 +175,11 @@ export default function BlogPostPage() {
   const { isDark } = useTheme()
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const formatDate = (dateString: string) => {

@@ -55,10 +55,11 @@ export default function CheckoutPage() {
   })
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const formatPrice = (price: number) => {
@@ -126,7 +127,7 @@ export default function CheckoutPage() {
             <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
               Your cart is empty
             </h2>
-            <p className='mt-2 text-gray-600 dark:text-gray-400'>
+            <p className='mt-2 text-gray-800 dark:text-gray-400'>
               Add some items to your cart before checking out.
             </p>
             <Link
@@ -181,14 +182,14 @@ export default function CheckoutPage() {
                         </span>
                       </div>
                     ) : (
-                      <div className='flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 dark:border-gray-600'>
-                        <span className='text-sm font-medium text-gray-500 dark:text-gray-400'>
+                      <div className='flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-400 dark:border-gray-600'>
+                        <span className='text-sm font-medium text-gray-700 dark:text-gray-400'>
                           {step.id}
                         </span>
                       </div>
                     )}
                     <span
-                      className={`ml-2 text-sm font-medium ${step.status === 'current' ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}
+                      className={`ml-2 text-sm font-medium ${step.status === 'current' ? 'text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-400'}`}
                     >
                       {step.name}
                     </span>
@@ -241,7 +242,7 @@ export default function CheckoutPage() {
                             <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
                               {productName}
                             </h3>
-                            <p className='text-sm text-gray-500 dark:text-gray-400'>
+                            <p className='text-sm text-gray-700 dark:text-gray-400'>
                               Qty: {item.quantity}
                             </p>
                           </div>
@@ -255,7 +256,7 @@ export default function CheckoutPage() {
 
                   <div className='mt-6 space-y-2 border-t border-gray-200 pt-4 dark:border-gray-700'>
                     <div className='flex justify-between text-sm'>
-                      <span className='text-gray-600 dark:text-gray-400'>
+                      <span className='text-gray-800 dark:text-gray-400'>
                         Subtotal
                       </span>
                       <span className='text-gray-900 dark:text-white'>
@@ -263,7 +264,7 @@ export default function CheckoutPage() {
                       </span>
                     </div>
                     <div className='flex justify-between text-sm'>
-                      <span className='text-gray-600 dark:text-gray-400'>
+                      <span className='text-gray-800 dark:text-gray-400'>
                         Shipping
                       </span>
                       <span className='text-gray-900 dark:text-white'>
@@ -271,7 +272,7 @@ export default function CheckoutPage() {
                       </span>
                     </div>
                     <div className='flex justify-between text-sm'>
-                      <span className='text-gray-600 dark:text-gray-400'>
+                      <span className='text-gray-800 dark:text-gray-400'>
                         Tax
                       </span>
                       <span className='text-gray-900 dark:text-white'>
@@ -322,7 +323,7 @@ export default function CheckoutPage() {
                                 firstName: e.target.value,
                               })
                             }
-                            className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                            className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                           />
                         </div>
                         <div>
@@ -344,7 +345,7 @@ export default function CheckoutPage() {
                                 lastName: e.target.value,
                               })
                             }
-                            className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                            className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                           />
                         </div>
                       </div>
@@ -368,7 +369,7 @@ export default function CheckoutPage() {
                               email: e.target.value,
                             })
                           }
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                         />
                       </div>
 
@@ -391,7 +392,7 @@ export default function CheckoutPage() {
                               phone: e.target.value,
                             })
                           }
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                         />
                       </div>
 
@@ -414,7 +415,7 @@ export default function CheckoutPage() {
                               address: e.target.value,
                             })
                           }
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                         />
                       </div>
 
@@ -438,7 +439,7 @@ export default function CheckoutPage() {
                                 city: e.target.value,
                               })
                             }
-                            className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                            className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                           />
                         </div>
                         <div>
@@ -460,7 +461,7 @@ export default function CheckoutPage() {
                                 zipCode: e.target.value,
                               })
                             }
-                            className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                            className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                           />
                         </div>
                       </div>
@@ -498,7 +499,7 @@ export default function CheckoutPage() {
                                 type: 'card',
                               })
                             }
-                            className={`rounded-lg border-2 p-4 text-center ${paymentMethod.type === 'card' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-300 dark:border-gray-600'}`}
+                            className={`rounded-lg border-2 p-4 text-center ${paymentMethod.type === 'card' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-400 dark:border-gray-600'}`}
                           >
                             Credit Card
                           </button>
@@ -510,7 +511,7 @@ export default function CheckoutPage() {
                                 type: 'paypal',
                               })
                             }
-                            className={`rounded-lg border-2 p-4 text-center ${paymentMethod.type === 'paypal' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-300 dark:border-gray-600'}`}
+                            className={`rounded-lg border-2 p-4 text-center ${paymentMethod.type === 'paypal' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-400 dark:border-gray-600'}`}
                           >
                             PayPal
                           </button>
@@ -538,7 +539,7 @@ export default function CheckoutPage() {
                                   nameOnCard: e.target.value,
                                 })
                               }
-                              className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                              className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             />
                           </div>
 
@@ -562,7 +563,7 @@ export default function CheckoutPage() {
                                   cardNumber: e.target.value,
                                 })
                               }
-                              className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                              className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                             />
                           </div>
 
@@ -587,7 +588,7 @@ export default function CheckoutPage() {
                                     expiryDate: e.target.value,
                                   })
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             </div>
                             <div>
@@ -610,7 +611,7 @@ export default function CheckoutPage() {
                                     cvv: e.target.value,
                                   })
                                 }
-                                className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                                className='mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                               />
                             </div>
                           </div>
@@ -621,7 +622,7 @@ export default function CheckoutPage() {
                         <button
                           type='button'
                           onClick={() => setCurrentStep(1)}
-                          className='flex-1 rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300'
+                          className='flex-1 rounded-md border border-gray-400 bg-white px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300'
                         >
                           Back
                         </button>
@@ -659,7 +660,7 @@ export default function CheckoutPage() {
                     <h2 className='mt-4 text-2xl font-bold text-gray-900 dark:text-white'>
                       Order Confirmed!
                     </h2>
-                    <p className='mt-2 text-gray-600 dark:text-gray-400'>
+                    <p className='mt-2 text-gray-800 dark:text-gray-400'>
                       Thank you for your purchase. You will receive an email
                       confirmation shortly.
                     </p>

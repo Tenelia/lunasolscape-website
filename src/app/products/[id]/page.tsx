@@ -124,10 +124,11 @@ export default function ProductDetailPage() {
   const [selectedTab, setSelectedTab] = useState('description')
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const formatPrice = (price: number) => {
@@ -147,7 +148,7 @@ export default function ProductDetailPage() {
     return Array.from({ length: 5 }, (_, index) => (
       <svg
         key={index}
-        className={`h-4 w-4 ${index < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-300'}`}
+        className={`h-4 w-4 ${index < Math.floor(rating) ? 'text-yellow-500' : 'text-gray-400 dark:text-gray-500'}`}
         fill='currentColor'
         viewBox='0 0 20 20'
       >
@@ -165,7 +166,7 @@ export default function ProductDetailPage() {
             <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
               Product Not Found
             </h2>
-            <p className='mt-2 text-gray-600 dark:text-gray-400'>
+            <p className='mt-2 text-gray-800 dark:text-gray-400'>
               The product you&apos;re looking for doesn&apos;t exist.
             </p>
             <Link
@@ -193,30 +194,30 @@ export default function ProductDetailPage() {
               <li>
                 <Link
                   href='/'
-                  className='text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                  className='text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300'
                 >
                   Home
                 </Link>
               </li>
-              <li className='text-gray-500 dark:text-gray-400'>/</li>
+              <li className='text-gray-700 dark:text-gray-400'>/</li>
               <li>
                 <Link
                   href='/products'
-                  className='text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                  className='text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300'
                 >
                   Products
                 </Link>
               </li>
-              <li className='text-gray-500 dark:text-gray-400'>/</li>
+              <li className='text-gray-700 dark:text-gray-400'>/</li>
               <li>
                 <Link
                   href={`/products?category=${product.category}`}
-                  className='text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                  className='text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300'
                 >
                   {product.category}
                 </Link>
               </li>
-              <li className='text-gray-500 dark:text-gray-400'>/</li>
+              <li className='text-gray-700 dark:text-gray-400'>/</li>
               <li className='text-gray-900 dark:text-white'>{product.name}</li>
             </ol>
           </nav>
@@ -262,18 +263,18 @@ export default function ProductDetailPage() {
                 <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
                   {product.name}
                 </h1>
-                <p className='mt-2 text-lg text-gray-600 dark:text-gray-400'>
+                <p className='mt-2 text-lg text-gray-800 dark:text-gray-400'>
                   {product.description}
                 </p>
 
                 <div className='mt-4 flex items-center space-x-4'>
                   <div className='flex items-center'>
                     {renderStars(product.rating)}
-                    <span className='ml-2 text-sm text-gray-600 dark:text-gray-400'>
+                    <span className='ml-2 text-sm text-gray-800 dark:text-gray-400'>
                       ({product.reviewCount} reviews)
                     </span>
                   </div>
-                  <span className='text-sm text-gray-500 dark:text-gray-400'>
+                  <span className='text-sm text-gray-700 dark:text-gray-400'>
                     {product.designer} • {product.collection}
                   </span>
                 </div>
@@ -307,7 +308,7 @@ export default function ProductDetailPage() {
                     id='quantity'
                     value={quantity}
                     onChange={e => setQuantity(Number(e.target.value))}
-                    className='mt-1 block rounded-md border border-gray-300 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                    className='mt-1 block rounded-md border border-gray-400 px-3 py-2 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                   >
                     {Array.from(
                       { length: Math.min(10, product.stockCount) },
@@ -329,10 +330,10 @@ export default function ProductDetailPage() {
                 </button>
 
                 <div className='mt-4 grid grid-cols-2 gap-4'>
-                  <button className='rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'>
+                  <button className='rounded-md border border-gray-400 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'>
                     Add to Wishlist
                   </button>
-                  <button className='rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'>
+                  <button className='rounded-md border border-gray-400 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'>
                     Share
                   </button>
                 </div>
@@ -347,7 +348,7 @@ export default function ProductDetailPage() {
                   {product.features.map((feature, index) => (
                     <li
                       key={index}
-                      className='flex items-center text-sm text-gray-600 dark:text-gray-400'
+                      className='flex items-center text-sm text-gray-800 dark:text-gray-400'
                     >
                       <svg
                         className='mr-2 h-4 w-4 text-green-500'
@@ -379,7 +380,7 @@ export default function ProductDetailPage() {
                     className={`border-b-2 py-4 text-sm font-medium capitalize ${
                       selectedTab === tab
                         ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-                        : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+                        : 'border-transparent text-gray-700 hover:border-gray-400 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300'
                     }`}
                   >
                     {tab}
@@ -391,13 +392,13 @@ export default function ProductDetailPage() {
             <div className='py-8'>
               {selectedTab === 'description' && (
                 <div className='prose dark:prose-invert max-w-none'>
-                  <p className='text-gray-600 dark:text-gray-400'>
+                  <p className='text-gray-800 dark:text-gray-400'>
                     {product.longDescription}
                   </p>
                   <h4 className='mt-6 text-lg font-medium text-gray-900 dark:text-white'>
                     Care Instructions
                   </h4>
-                  <p className='text-gray-600 dark:text-gray-400'>
+                  <p className='text-gray-800 dark:text-gray-400'>
                     {product.careInstructions}
                   </p>
                 </div>
@@ -411,7 +412,7 @@ export default function ProductDetailPage() {
                     </h4>
                     <dl className='mt-4 space-y-2'>
                       <div className='flex justify-between'>
-                        <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                        <dt className='text-sm text-gray-800 dark:text-gray-400'>
                           Materials
                         </dt>
                         <dd className='text-sm text-gray-900 dark:text-white'>
@@ -419,7 +420,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div className='flex justify-between'>
-                        <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                        <dt className='text-sm text-gray-800 dark:text-gray-400'>
                           Dimensions
                         </dt>
                         <dd className='text-sm text-gray-900 dark:text-white'>
@@ -427,7 +428,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div className='flex justify-between'>
-                        <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                        <dt className='text-sm text-gray-800 dark:text-gray-400'>
                           Weight
                         </dt>
                         <dd className='text-sm text-gray-900 dark:text-white'>
@@ -435,7 +436,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div className='flex justify-between'>
-                        <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                        <dt className='text-sm text-gray-800 dark:text-gray-400'>
                           Category
                         </dt>
                         <dd className='text-sm text-gray-900 dark:text-white'>
@@ -443,7 +444,7 @@ export default function ProductDetailPage() {
                         </dd>
                       </div>
                       <div className='flex justify-between'>
-                        <dt className='text-sm text-gray-600 dark:text-gray-400'>
+                        <dt className='text-sm text-gray-800 dark:text-gray-400'>
                           Collection
                         </dt>
                         <dd className='text-sm text-gray-900 dark:text-white'>
@@ -464,7 +465,7 @@ export default function ProductDetailPage() {
                         {product.rating}
                       </span>
                     </div>
-                    <span className='text-gray-600 dark:text-gray-400'>
+                    <span className='text-gray-800 dark:text-gray-400'>
                       Based on {product.reviewCount} reviews
                     </span>
                   </div>
@@ -484,14 +485,14 @@ export default function ProductDetailPage() {
                               {renderStars(review.rating)}
                             </div>
                           </div>
-                          <span className='text-sm text-gray-500 dark:text-gray-400'>
+                          <span className='text-sm text-gray-700 dark:text-gray-400'>
                             {review.date}
                           </span>
                         </div>
                         <h4 className='mt-2 font-medium text-gray-900 dark:text-white'>
                           {review.title}
                         </h4>
-                        <p className='mt-1 text-gray-600 dark:text-gray-400'>
+                        <p className='mt-1 text-gray-800 dark:text-gray-400'>
                           {review.content}
                         </p>
                       </div>

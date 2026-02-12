@@ -55,15 +55,16 @@ export function FeaturedProducts() {
   }
 
   const getAccentColor = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
-    return isDark ? 'text-purple-600' : 'text-orange-600'
+    // Light mode: sunrise palette, Dark mode: moonrise palette (lighter for contrast)
+    return isDark ? 'text-purple-400' : 'text-orange-600'
   }
 
   const getButtonGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-purple-600 to-blue-600'
-      : 'from-orange-500 to-yellow-500'
+      : 'from-orange-600 to-amber-600'
   }
 
   return (
@@ -76,7 +77,7 @@ export function FeaturedProducts() {
           <h2 className='mb-6 text-4xl font-bold text-gray-900 md:text-5xl dark:text-white'>
             Featured Collection
           </h2>
-          <p className='mx-auto max-w-3xl text-xl text-gray-600 dark:text-gray-300'>
+          <p className='mx-auto max-w-3xl text-xl text-gray-800 dark:text-gray-300'>
             Handpicked pieces that embody the essence of celestial beauty,
             perfect for those seeking unique accessories that tell a story.
           </p>
@@ -137,7 +138,7 @@ export function FeaturedProducts() {
                   {product.name}
                 </h3>
 
-                <p className='mb-4 line-clamp-2 text-sm text-gray-600 dark:text-gray-400'>
+                <p className='mb-4 line-clamp-2 text-sm text-gray-700 dark:text-gray-400'>
                   {product.description}
                 </p>
 
@@ -146,7 +147,7 @@ export function FeaturedProducts() {
                   {product.colors.map((color, colorIndex) => (
                     <div
                       key={colorIndex}
-                      className='h-4 w-4 cursor-pointer rounded-full border border-gray-300 transition-transform hover:scale-110 dark:border-gray-600'
+                      className='h-4 w-4 cursor-pointer rounded-full border border-gray-400 transition-transform hover:scale-110 dark:border-gray-600'
                       style={{ backgroundColor: color }}
                       title={`Color option ${colorIndex + 1}`}
                     />
@@ -167,7 +168,7 @@ export function FeaturedProducts() {
                   </div>
 
                   <button
-                    className='p-2 text-gray-400 transition-colors hover:text-red-500'
+                    className='p-2 text-gray-700 transition-colors hover:text-red-500 dark:text-gray-400'
                     title='Add to Wishlist'
                     aria-label='Add to Wishlist'
                   >
@@ -200,7 +201,7 @@ export function FeaturedProducts() {
 
         {/* Call to Action */}
         <div className='text-center'>
-          <p className='mb-6 text-lg text-gray-600 dark:text-gray-300'>
+          <p className='mb-6 text-lg text-gray-800 dark:text-gray-300'>
             Discover our complete collection with over 500 unique pieces
           </p>
           <Link

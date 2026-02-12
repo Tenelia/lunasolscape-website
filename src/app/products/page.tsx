@@ -263,7 +263,7 @@ export default function ProductsPage() {
             <h1 className='mb-4 text-4xl font-bold text-gray-900 dark:text-white'>
               Our Collections
             </h1>
-            <p className='mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-300'>
+            <p className='mx-auto max-w-2xl text-lg text-gray-800 dark:text-gray-300'>
               Discover our curated selection of celestial-inspired jewelry and
               accessories, sorted by our unique color gradient system.
             </p>
@@ -280,10 +280,10 @@ export default function ProductsPage() {
                   aria-label='Search products'
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className='w-full rounded-lg border border-gray-300 bg-white py-2 pr-4 pl-10 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                  className='w-full rounded-lg border border-gray-400 bg-white py-2 pr-4 pl-10 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                 />
                 <svg
-                  className='absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-gray-400'
+                  className='absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-gray-600 dark:text-gray-400'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -302,7 +302,7 @@ export default function ProductsPage() {
                 value={filterCategory}
                 onChange={e => setFilterCategory(e.target.value)}
                 aria-label='Filter by category'
-                className='w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                className='w-full rounded-lg border border-gray-400 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
               >
                 {categories.map(category => (
                   <option key={category} value={category}>
@@ -316,7 +316,7 @@ export default function ProductsPage() {
                 value={filterPriceRange}
                 onChange={e => setFilterPriceRange(e.target.value)}
                 aria-label='Filter by price range'
-                className='w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                className='w-full rounded-lg border border-gray-400 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
               >
                 {priceRanges.map(range => (
                   <option key={range.value} value={range.value}>
@@ -330,7 +330,7 @@ export default function ProductsPage() {
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value)}
                 aria-label='Sort products by'
-                className='w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                className='w-full rounded-lg border border-gray-400 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
               >
                 <option value='featured'>Featured</option>
                 <option value='color-gradient'>🌅 Color Gradient</option>
@@ -344,7 +344,7 @@ export default function ProductsPage() {
 
           {/* Results Count */}
           <div className='mb-6'>
-            <p className='text-gray-600 dark:text-gray-400'>
+            <p className='text-gray-800 dark:text-gray-400'>
               Showing {filteredAndSortedProducts.length} of{' '}
               {mockProducts.length} products
               {sortBy === 'color-gradient' && (
@@ -366,7 +366,7 @@ export default function ProductsPage() {
             <div className='py-16 text-center'>
               <div className='mx-auto mb-6 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-r from-orange-200 to-purple-200 dark:from-orange-800 dark:to-purple-800'>
                 <svg
-                  className='h-16 w-16 text-gray-400 dark:text-gray-600'
+                  className='h-16 w-16 text-gray-600 dark:text-gray-500'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -382,7 +382,7 @@ export default function ProductsPage() {
               <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
                 No products found
               </h3>
-              <p className='mb-4 text-gray-600 dark:text-gray-400'>
+              <p className='mb-4 text-gray-800 dark:text-gray-400'>
                 Try adjusting your search criteria or filters
               </p>
               <button

@@ -11,10 +11,11 @@ export function AboutSection() {
   }
 
   const getAccentGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-yellow-500 to-pink-500'
+      : 'from-amber-600 to-pink-600'
   }
 
   const stats = [
@@ -105,7 +106,7 @@ export function AboutSection() {
                   LunaSolscape
                 </span>
               </h2>
-              <p className='text-xl leading-relaxed text-gray-600 dark:text-gray-300'>
+              <p className='text-xl leading-relaxed text-gray-800 dark:text-gray-300'>
                 Born from the vision of creating a harmonious blend between
                 celestial beauty and earthly elegance, LunaSolscape represents
                 more than just jewelry—it&apos;s a celebration of the cosmic
@@ -114,14 +115,14 @@ export function AboutSection() {
             </div>
 
             <div className='space-y-6'>
-              <p className='text-lg leading-relaxed text-gray-600 dark:text-gray-300'>
+              <p className='text-lg leading-relaxed text-gray-800 dark:text-gray-300'>
                 Our innovative color gradient sorting system revolutionizes how
                 you discover jewelry, organizing pieces in the same way nature
                 organizes light—from the warm embrace of sunrise to the
                 mysterious depths of moonrise.
               </p>
 
-              <p className='text-lg leading-relaxed text-gray-600 dark:text-gray-300'>
+              <p className='text-lg leading-relaxed text-gray-800 dark:text-gray-300'>
                 Each collection tells a story of transformation, much like the
                 celestial cycles that inspire them. Whether you&apos;re seeking
                 the bold warmth of our Sol collection or the serene elegance of
@@ -139,7 +140,7 @@ export function AboutSection() {
                   >
                     {stat.number}
                   </div>
-                  <div className='font-medium text-gray-600 dark:text-gray-400'>
+                  <div className='font-medium text-gray-800 dark:text-gray-400'>
                     {stat.label}
                   </div>
                 </div>
@@ -184,7 +185,7 @@ export function AboutSection() {
             <h3 className='mb-4 text-3xl font-bold text-gray-900 md:text-4xl dark:text-white'>
               Our Core Values
             </h3>
-            <p className='mx-auto max-w-3xl text-xl text-gray-600 dark:text-gray-300'>
+            <p className='mx-auto max-w-3xl text-xl text-gray-800 dark:text-gray-300'>
               The principles that guide every aspect of our design, creation,
               and customer experience.
             </p>
@@ -205,7 +206,7 @@ export function AboutSection() {
                 <h4 className='mb-4 text-xl font-semibold text-gray-900 dark:text-white'>
                   {value.title}
                 </h4>
-                <p className='leading-relaxed text-gray-600 dark:text-gray-300'>
+                <p className='leading-relaxed text-gray-800 dark:text-gray-300'>
                   {value.description}
                 </p>
               </div>
@@ -218,7 +219,7 @@ export function AboutSection() {
           <h3 className='mb-4 text-2xl font-bold text-gray-900 md:text-3xl dark:text-white'>
             Ready to Begin Your Celestial Journey?
           </h3>
-          <p className='mx-auto mb-8 max-w-2xl text-lg text-gray-600 dark:text-gray-300'>
+          <p className='mx-auto mb-8 max-w-2xl text-lg text-gray-800 dark:text-gray-300'>
             Discover how our unique collections can complement your personal
             style and tell your story.
           </p>

@@ -46,7 +46,7 @@ const ColorDot = ({ color }: { color: string }) => {
 
   return (
     <div
-      className={`h-4 w-4 rounded-full border border-gray-300 dark:border-gray-600 ${colorClass}`}
+      className={`h-4 w-4 rounded-full border border-gray-400 dark:border-gray-600 ${colorClass}`}
       title={color}
     />
   )
@@ -77,7 +77,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <span
         key={i}
         className={`text-sm ${
-          i < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-300'
+          i < Math.floor(rating) ? 'text-yellow-500' : 'text-gray-400 dark:text-gray-500'
         }`}
       >
         ★
@@ -128,7 +128,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Stock Status */}
         {!product.inStock && (
           <div className='absolute inset-0 flex items-center justify-center bg-black/50'>
-            <span className='rounded-full bg-red-500 px-3 py-1 text-sm font-medium text-white'>
+            <span className='rounded-full bg-red-700 px-3 py-1 text-sm font-medium text-white'>
               Out of Stock
             </span>
           </div>
@@ -140,7 +140,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <button
               onClick={handleAddToCart}
               disabled={!product.inStock}
-              className='w-full transform rounded-lg bg-gradient-to-r from-orange-400 to-yellow-400 px-4 py-2 font-medium text-white transition-all duration-200 hover:scale-105 hover:from-orange-500 hover:to-yellow-500 disabled:cursor-not-allowed disabled:opacity-50'
+              className='w-full transform rounded-lg bg-gradient-to-r from-orange-600 to-amber-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:scale-105 hover:from-orange-700 hover:to-amber-700 disabled:cursor-not-allowed disabled:opacity-50'
             >
               {itemQuantity > 0 ? `In Cart (${itemQuantity})` : 'Quick Add'}
             </button>
@@ -151,7 +151,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Product Info */}
       <div className='p-4'>
         {/* Category & Designer */}
-        <div className='mb-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400'>
+        <div className='mb-2 flex items-center justify-between text-xs text-gray-700 dark:text-gray-400'>
           <span className='rounded-full bg-gray-100 px-2 py-1 dark:bg-gray-700'>
             {product.category}
           </span>
@@ -168,7 +168,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Rating */}
         <div className='mb-3 flex items-center gap-2'>
           <div className='flex items-center'>{renderStars(product.rating)}</div>
-          <span className='text-xs text-gray-500 dark:text-gray-400'>
+          <span className='text-xs text-gray-700 dark:text-gray-400'>
             ({product.reviewCount})
           </span>
         </div>
@@ -176,14 +176,14 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Colors */}
         {product.colors.length > 0 && (
           <div className='mb-3 flex items-center gap-1'>
-            <span className='mr-2 text-xs text-gray-500 dark:text-gray-400'>
+            <span className='mr-2 text-xs text-gray-700 dark:text-gray-400'>
               Colors:
             </span>
             {product.colors.slice(0, 4).map((color, index) => (
               <ColorDot key={index} color={color} />
             ))}
             {product.colors.length > 4 && (
-              <span className='text-xs text-gray-500 dark:text-gray-400'>
+              <span className='text-xs text-gray-700 dark:text-gray-400'>
                 +{product.colors.length - 4}
               </span>
             )}
@@ -196,7 +196,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span className='text-lg font-bold text-gray-900 dark:text-white'>
               {formatPrice(product.price)}
             </span>
-            <div className='text-xs text-gray-500 dark:text-gray-400'>
+            <div className='text-xs text-gray-700 dark:text-gray-400'>
               {product.collection}
             </div>
           </div>

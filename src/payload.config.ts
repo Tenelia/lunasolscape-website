@@ -87,7 +87,18 @@ export default buildConfig({
   }),
   globals: [Header, Footer],
   plugins,
-  secret: process.env.PAYLOAD_SECRET || 'fallback-secret-key-for-build',
+  // SECURITY: PAYLOAD_SECRET must be set in production
+  // In development/build, we generate a temporary secret (logged as warning)
+  secret: (() => {
+    if (process.env.PAYLOAD_SECRET) {
+      return process.env.PAYLOAD_SECRET
+    }
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('PAYLOAD_SECRET environment variable is required in production')
+    }
+    console.warn('WARNING: PAYLOAD_SECRET not set - using temporary build secret')
+    return `temp-build-${Date.now()}-${Math.random().toString(36).substring(2)}`
+  })(),
   sharp,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

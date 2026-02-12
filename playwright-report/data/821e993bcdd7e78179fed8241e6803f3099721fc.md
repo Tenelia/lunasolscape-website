@@ -1,0 +1,130 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link "LunaSolscape" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e8]: LunaSolscape
+        - generic [ref=e9]:
+          - link "Products" [ref=e10] [cursor=pointer]:
+            - /url: /products
+          - link "Collections" [ref=e11] [cursor=pointer]:
+            - /url: /collections
+          - link "Blog" [ref=e12] [cursor=pointer]:
+            - /url: /blog
+          - link "About" [ref=e13] [cursor=pointer]:
+            - /url: /about
+          - button "Switch to dark mode" [ref=e14]:
+            - img [ref=e15]
+          - generic [ref=e17]:
+            - link "Shopping Cart" [ref=e18] [cursor=pointer]:
+              - /url: /cart
+              - img [ref=e19]
+            - link "User Account" [ref=e21] [cursor=pointer]:
+              - /url: /account
+              - img [ref=e22]
+    - main [ref=e24]:
+      - generic [ref=e26]:
+        - img [ref=e28]
+        - heading "Your cart is empty" [level=1] [ref=e30]
+        - paragraph [ref=e31]: Discover our celestial collection of jewelry and accessories to start your journey.
+        - link "Start Shopping" [ref=e32] [cursor=pointer]:
+          - /url: /products
+          - text: Start Shopping
+          - img [ref=e33]
+    - contentinfo [ref=e35]:
+      - generic [ref=e38]:
+        - heading "Join the LunaSolscape Community" [level=3] [ref=e39]
+        - paragraph [ref=e40]: Be the first to discover new collections, exclusive offers, and celestial styling tips.
+        - generic [ref=e41]:
+          - textbox "Enter your email" [ref=e42]
+          - button "Subscribe" [ref=e43]
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - link "LunaSolscape" [ref=e47] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e49]: LunaSolscape
+          - paragraph [ref=e50]: Celestial-inspired jewelry and accessories that celebrate the eternal dance between the sun, moon, and your unique style.
+          - generic [ref=e51]:
+            - link "Instagram" [ref=e52] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e53]
+            - link "Facebook" [ref=e55] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e56]
+            - link "Pinterest" [ref=e58] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e59]
+            - link "TikTok" [ref=e61] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e62]
+        - generic [ref=e64]:
+          - heading "Quick Links" [level=4] [ref=e65]
+          - list [ref=e66]:
+            - listitem [ref=e67]:
+              - link "Products" [ref=e68] [cursor=pointer]:
+                - /url: /products
+            - listitem [ref=e69]:
+              - link "Collections" [ref=e70] [cursor=pointer]:
+                - /url: /collections
+            - listitem [ref=e71]:
+              - link "About" [ref=e72] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e73]:
+              - link "Blog" [ref=e74] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e75]:
+              - link "Contact" [ref=e76] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=e77]:
+          - heading "Categories" [level=4] [ref=e78]
+          - list [ref=e79]:
+            - listitem [ref=e80]:
+              - link "Rings" [ref=e81] [cursor=pointer]:
+                - /url: /products/rings
+            - listitem [ref=e82]:
+              - link "Necklaces" [ref=e83] [cursor=pointer]:
+                - /url: /products/necklaces
+            - listitem [ref=e84]:
+              - link "Earrings" [ref=e85] [cursor=pointer]:
+                - /url: /products/earrings
+            - listitem [ref=e86]:
+              - link "Bracelets" [ref=e87] [cursor=pointer]:
+                - /url: /products/bracelets
+            - listitem [ref=e88]:
+              - link "Sets" [ref=e89] [cursor=pointer]:
+                - /url: /products/sets
+        - generic [ref=e90]:
+          - heading "Support" [level=4] [ref=e91]
+          - list [ref=e92]:
+            - listitem [ref=e93]:
+              - link "Customer Service" [ref=e94] [cursor=pointer]:
+                - /url: /support
+            - listitem [ref=e95]:
+              - link "Shipping Info" [ref=e96] [cursor=pointer]:
+                - /url: /shipping
+            - listitem [ref=e97]:
+              - link "Returns" [ref=e98] [cursor=pointer]:
+                - /url: /returns
+            - listitem [ref=e99]:
+              - link "Size Guide" [ref=e100] [cursor=pointer]:
+                - /url: /size-guide
+            - listitem [ref=e101]:
+              - link "Care Instructions" [ref=e102] [cursor=pointer]:
+                - /url: /care
+      - generic [ref=e105]:
+        - generic [ref=e106]: © 2025 LunaSolscape. All rights reserved.
+        - generic [ref=e107]:
+          - link "Privacy Policy" [ref=e108] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e109] [cursor=pointer]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e110] [cursor=pointer]:
+            - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e116] [cursor=pointer]:
+    - img [ref=e117]
+  - alert [ref=e121]
+```

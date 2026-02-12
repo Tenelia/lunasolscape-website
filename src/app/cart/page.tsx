@@ -70,7 +70,7 @@ export default function CartPage() {
             <div className='py-16 text-center'>
               <div className='mx-auto mb-6 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-r from-orange-200 to-purple-200 dark:from-orange-800 dark:to-purple-800'>
                 <svg
-                  className='h-16 w-16 text-gray-400 dark:text-gray-600'
+                  className='h-16 w-16 text-gray-600 dark:text-gray-500'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -86,7 +86,7 @@ export default function CartPage() {
               <h1 className='mb-4 text-3xl font-bold text-gray-900 dark:text-white'>
                 Your cart is empty
               </h1>
-              <p className='mx-auto mb-8 max-w-md text-gray-600 dark:text-gray-400'>
+              <p className='mx-auto mb-8 max-w-md text-gray-800 dark:text-gray-400'>
                 Discover our celestial collection of jewelry and accessories to
                 start your journey.
               </p>
@@ -126,7 +126,7 @@ export default function CartPage() {
             <h1 className='mb-2 text-3xl font-bold text-gray-900 dark:text-white'>
               Shopping Cart
             </h1>
-            <p className='text-gray-600 dark:text-gray-400'>
+            <p className='text-gray-800 dark:text-gray-400'>
               {items.length} item{items.length !== 1 ? 's' : ''} in your cart
             </p>
             {error && (
@@ -135,7 +135,7 @@ export default function CartPage() {
               </div>
             )}
             {isLoading && (
-              <div className='mt-4 flex items-center space-x-2 text-gray-600 dark:text-gray-400'>
+              <div className='mt-4 flex items-center space-x-2 text-gray-800 dark:text-gray-400'>
                 <svg
                   className='h-5 w-5 animate-spin'
                   fill='none'
@@ -204,7 +204,7 @@ export default function CartPage() {
                           aria-label='Decrease quantity'
                         >
                           <svg
-                            className='h-4 w-4 text-gray-600 dark:text-gray-300'
+                            className='h-4 w-4 text-gray-800 dark:text-gray-300'
                             fill='none'
                             stroke='currentColor'
                             viewBox='0 0 24 24'
@@ -228,7 +228,7 @@ export default function CartPage() {
                           aria-label='Increase quantity'
                         >
                           <svg
-                            className='h-4 w-4 text-gray-600 dark:text-gray-300'
+                            className='h-4 w-4 text-gray-800 dark:text-gray-300'
                             fill='none'
                             stroke='currentColor'
                             viewBox='0 0 24 24'
@@ -268,7 +268,7 @@ export default function CartPage() {
                     {/* Item Total */}
                     <div className='mt-4 border-t border-gray-200 pt-4 dark:border-gray-700'>
                       <div className='flex items-center justify-between'>
-                        <span className='text-sm text-gray-600 dark:text-gray-400'>
+                        <span className='text-sm text-gray-800 dark:text-gray-400'>
                           Subtotal
                         </span>
                         <span className='font-semibold text-gray-900 dark:text-white'>
@@ -300,7 +300,7 @@ export default function CartPage() {
 
                 <div className='space-y-4'>
                   <div className='flex items-center justify-between'>
-                    <span className='text-gray-600 dark:text-gray-400'>
+                    <span className='text-gray-800 dark:text-gray-400'>
                       Subtotal
                     </span>
                     <span className='font-medium text-gray-900 dark:text-white'>
@@ -308,7 +308,7 @@ export default function CartPage() {
                     </span>
                   </div>
                   <div className='flex items-center justify-between'>
-                    <span className='text-gray-600 dark:text-gray-400'>
+                    <span className='text-gray-800 dark:text-gray-400'>
                       Shipping
                     </span>
                     <span className='font-medium text-green-600 dark:text-green-400'>
@@ -316,7 +316,7 @@ export default function CartPage() {
                     </span>
                   </div>
                   <div className='flex items-center justify-between'>
-                    <span className='text-gray-600 dark:text-gray-400'>
+                    <span className='text-gray-800 dark:text-gray-400'>
                       Tax
                     </span>
                     <span className='font-medium text-gray-900 dark:text-white'>
@@ -368,7 +368,7 @@ export default function CartPage() {
                   )}
                 </button>
 
-                <p className='mt-4 text-center text-xs text-gray-500 dark:text-gray-400'>
+                <p className='mt-4 text-center text-xs text-gray-700 dark:text-gray-400'>
                   Secure checkout powered by Stripe
                 </p>
               </div>

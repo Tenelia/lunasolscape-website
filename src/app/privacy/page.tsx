@@ -8,10 +8,11 @@ export default function PrivacyPage() {
   const { isDark } = useTheme()
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   return (
@@ -294,7 +295,7 @@ export default function PrivacyPage() {
               </div>
             </div>
 
-            <p className='mt-8 text-sm text-gray-600 dark:text-gray-400'>
+            <p className='mt-8 text-sm text-gray-800 dark:text-gray-400'>
               <strong>Data Protection Officer:</strong> For EU residents, you
               may also contact our Data Protection Officer at
               dpo@lunasolscape.com for privacy-related inquiries.

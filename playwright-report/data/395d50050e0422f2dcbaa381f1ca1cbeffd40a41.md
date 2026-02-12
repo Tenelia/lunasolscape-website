@@ -1,0 +1,203 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - link "LunaSolscape" [ref=e6] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e8]: LunaSolscape
+        - generic [ref=e9]:
+          - link "Products" [ref=e10] [cursor=pointer]:
+            - /url: /products
+          - link "Collections" [ref=e11] [cursor=pointer]:
+            - /url: /collections
+          - link "Blog" [ref=e12] [cursor=pointer]:
+            - /url: /blog
+          - link "About" [ref=e13] [cursor=pointer]:
+            - /url: /about
+          - button "Switch to dark mode" [ref=e14]:
+            - img [ref=e15]
+          - generic [ref=e17]:
+            - link "Shopping Cart" [ref=e18] [cursor=pointer]:
+              - /url: /cart
+              - img [ref=e19]
+            - link "User Account" [ref=e21] [cursor=pointer]:
+              - /url: /account
+              - img [ref=e22]
+    - generic [ref=e24]:
+      - generic [ref=e26]:
+        - heading "About LunaSolscape" [level=1] [ref=e27]
+        - paragraph [ref=e28]: We believe jewelry should tell a story—your story—through the eternal dance of celestial beauty and earthly elegance.
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - heading "Our Mission" [level=2] [ref=e33]
+          - paragraph [ref=e34]: To revolutionize the jewelry shopping experience by creating a harmonious blend of celestial inspiration, innovative technology, and sustainable practices. We believe that every piece of jewelry should resonate with your personal journey while honoring our connection to the cosmos.
+          - paragraph [ref=e35]: Our unique color gradient sorting system mirrors the natural progression of light throughout celestial cycles, making it easier than ever to discover pieces that speak to your soul and complement your individual style.
+          - button "Explore Our Collection" [ref=e36]
+        - generic [ref=e39]:
+          - img [ref=e40]
+          - paragraph [ref=e42]: Celestial Innovation
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - heading "Our Journey" [level=2] [ref=e46]
+          - paragraph [ref=e47]: From vision to reality—the milestones that shaped LunaSolscape
+        - generic [ref=e50]:
+          - generic [ref=e53]:
+            - heading "2020" [level=3] [ref=e54]
+            - heading "The Vision" [level=4] [ref=e55]
+            - paragraph [ref=e56]: LunaSolscape was born from a dream to revolutionize how people discover and experience jewelry through celestial inspiration.
+          - generic [ref=e60]:
+            - heading "2021" [level=3] [ref=e61]
+            - heading "Innovation Begins" [level=4] [ref=e62]
+            - paragraph [ref=e63]: Development of our unique color gradient sorting system, inspired by the natural progression of celestial light cycles.
+          - generic [ref=e67]:
+            - heading "2023" [level=3] [ref=e68]
+            - heading "Global Launch" [level=4] [ref=e69]
+            - paragraph [ref=e70]: Official launch of our e-commerce platform, bringing celestial beauty to customers worldwide.
+          - generic [ref=e74]:
+            - heading "2024" [level=3] [ref=e75]
+            - heading "Sustainable Future" [level=4] [ref=e76]
+            - paragraph [ref=e77]: Implementation of our comprehensive sustainability program, ensuring ethical sourcing and eco-friendly practices.
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - heading "Meet Our Team" [level=2] [ref=e82]
+          - paragraph [ref=e83]: The passionate individuals bringing celestial beauty to life
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img [ref=e87]
+            - heading "Luna Martinez" [level=3] [ref=e89]
+            - paragraph [ref=e90]: Founder & CEO
+            - paragraph [ref=e91]: Visionary behind the celestial concept, with 15 years in luxury jewelry design.
+          - generic [ref=e92]:
+            - img [ref=e94]
+            - heading "Sol Chen" [level=3] [ref=e96]
+            - paragraph [ref=e97]: Head of Design
+            - paragraph [ref=e98]: Master craftsperson specializing in celestial-inspired pieces and color theory.
+          - generic [ref=e99]:
+            - img [ref=e101]
+            - heading "Aurora Kim" [level=3] [ref=e103]
+            - paragraph [ref=e104]: Sustainability Director
+            - paragraph [ref=e105]: Leading our commitment to ethical sourcing and environmental responsibility.
+          - generic [ref=e106]:
+            - img [ref=e108]
+            - heading "Nova Thompson" [level=3] [ref=e110]
+            - paragraph [ref=e111]: Customer Experience
+            - paragraph [ref=e112]: Ensuring every customer journey is as magical as the pieces they discover.
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - heading "Our Values" [level=2] [ref=e116]
+          - paragraph [ref=e117]: The principles that guide everything we do
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - img [ref=e121]
+            - heading "Celestial Inspiration" [level=3] [ref=e123]
+            - paragraph [ref=e124]: Every piece draws inspiration from the eternal dance between the sun, moon, and stars, creating jewelry that connects you to the cosmos.
+          - generic [ref=e125]:
+            - img [ref=e127]
+            - heading "Sustainable Practices" [level=3] [ref=e129]
+            - paragraph [ref=e130]: We're committed to ethical sourcing and environmentally responsible manufacturing, protecting our celestial home for future generations.
+          - generic [ref=e131]:
+            - img [ref=e133]
+            - heading "Quality Craftsmanship" [level=3] [ref=e135]
+            - paragraph [ref=e136]: Each piece is meticulously crafted with attention to detail, blending traditional techniques with modern innovation.
+      - generic [ref=e138]:
+        - heading "Ready to Begin Your Celestial Journey?" [level=2] [ref=e139]
+        - paragraph [ref=e140]: Discover how our unique collections can complement your personal style and tell your story.
+        - generic [ref=e141]:
+          - button "Shop Collection" [ref=e142]
+          - button "Contact Us" [ref=e143]
+    - generic [ref=e144]:
+      - generic [ref=e147]:
+        - heading "Join the LunaSolscape Community" [level=3] [ref=e148]
+        - paragraph [ref=e149]: Be the first to discover new collections, exclusive offers, and celestial styling tips.
+        - generic [ref=e150]:
+          - textbox "Enter your email" [ref=e151]
+          - button "Subscribe" [ref=e152]
+      - generic [ref=e154]:
+        - generic [ref=e155]:
+          - link "LunaSolscape" [ref=e156] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e158]: LunaSolscape
+          - paragraph [ref=e159]: Celestial-inspired jewelry and accessories that celebrate the eternal dance between the sun, moon, and your unique style.
+          - generic [ref=e160]:
+            - link "Instagram" [ref=e161] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e162]
+            - link "Facebook" [ref=e164] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e165]
+            - link "Pinterest" [ref=e167] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e168]
+            - link "TikTok" [ref=e170] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e171]
+        - generic [ref=e173]:
+          - heading "Quick Links" [level=4] [ref=e174]
+          - list [ref=e175]:
+            - listitem [ref=e176]:
+              - link "Products" [ref=e177] [cursor=pointer]:
+                - /url: /products
+            - listitem [ref=e178]:
+              - link "Collections" [ref=e179] [cursor=pointer]:
+                - /url: /collections
+            - listitem [ref=e180]:
+              - link "About" [ref=e181] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e182]:
+              - link "Blog" [ref=e183] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e184]:
+              - link "Contact" [ref=e185] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=e186]:
+          - heading "Categories" [level=4] [ref=e187]
+          - list [ref=e188]:
+            - listitem [ref=e189]:
+              - link "Rings" [ref=e190] [cursor=pointer]:
+                - /url: /products/rings
+            - listitem [ref=e191]:
+              - link "Necklaces" [ref=e192] [cursor=pointer]:
+                - /url: /products/necklaces
+            - listitem [ref=e193]:
+              - link "Earrings" [ref=e194] [cursor=pointer]:
+                - /url: /products/earrings
+            - listitem [ref=e195]:
+              - link "Bracelets" [ref=e196] [cursor=pointer]:
+                - /url: /products/bracelets
+            - listitem [ref=e197]:
+              - link "Sets" [ref=e198] [cursor=pointer]:
+                - /url: /products/sets
+        - generic [ref=e199]:
+          - heading "Support" [level=4] [ref=e200]
+          - list [ref=e201]:
+            - listitem [ref=e202]:
+              - link "Customer Service" [ref=e203] [cursor=pointer]:
+                - /url: /support
+            - listitem [ref=e204]:
+              - link "Shipping Info" [ref=e205] [cursor=pointer]:
+                - /url: /shipping
+            - listitem [ref=e206]:
+              - link "Returns" [ref=e207] [cursor=pointer]:
+                - /url: /returns
+            - listitem [ref=e208]:
+              - link "Size Guide" [ref=e209] [cursor=pointer]:
+                - /url: /size-guide
+            - listitem [ref=e210]:
+              - link "Care Instructions" [ref=e211] [cursor=pointer]:
+                - /url: /care
+      - generic [ref=e214]:
+        - generic [ref=e215]: © 2025 LunaSolscape. All rights reserved.
+        - generic [ref=e216]:
+          - link "Privacy Policy" [ref=e217] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e218] [cursor=pointer]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e219] [cursor=pointer]:
+            - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e225] [cursor=pointer]:
+    - img [ref=e226]
+  - alert [ref=e229]
+```

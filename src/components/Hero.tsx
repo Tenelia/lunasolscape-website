@@ -14,10 +14,11 @@ export function Hero() {
   }
 
   const getTextGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-800 via-purple-800 to-purple-900'
-      : 'from-pink-600 via-orange-600 to-yellow-600'
+      : 'from-pink-600 via-orange-600 to-amber-700'
   }
 
   const getSubtitleColor = () => {
@@ -29,7 +30,7 @@ export function Hero() {
   }
 
   const getFeatureTextColor = () => {
-    return isDark ? 'text-gray-400' : 'text-gray-600'
+    return isDark ? 'text-gray-400' : 'text-gray-800'
   }
 
   return (
@@ -77,7 +78,7 @@ export function Hero() {
             </Link>
             <Link
               href='/about'
-              className='rounded-lg border-2 border-gray-300 px-8 py-4 text-lg font-semibold text-gray-700 transition-all duration-300 hover:scale-105 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800'
+              className='rounded-lg border-2 border-gray-400 px-8 py-4 text-lg font-semibold text-gray-800 transition-all duration-300 hover:scale-105 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800'
             >
               Our Story
             </Link>
@@ -85,7 +86,7 @@ export function Hero() {
 
           {/* Features Grid */}
           <div className='mx-auto grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-3'>
-            <div className='rounded-lg border border-gray-200 bg-white/50 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/50'>
+            <div className='rounded-lg border border-gray-300 bg-white/80 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80'>
               <div
                 className={`h-12 w-12 bg-gradient-to-r ${getTextGradient()} mx-auto mb-4 flex items-center justify-center rounded-lg`}
               >
@@ -112,7 +113,7 @@ export function Hero() {
               </p>
             </div>
 
-            <div className='rounded-lg border border-gray-200 bg-white/50 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/50'>
+            <div className='rounded-lg border border-gray-300 bg-white/80 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80'>
               <div
                 className={`h-12 w-12 bg-gradient-to-r ${getTextGradient()} mx-auto mb-4 flex items-center justify-center rounded-lg`}
               >
@@ -139,7 +140,7 @@ export function Hero() {
               </p>
             </div>
 
-            <div className='rounded-lg border border-gray-200 bg-white/50 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/50'>
+            <div className='rounded-lg border border-gray-300 bg-white/80 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80'>
               <div
                 className={`h-12 w-12 bg-gradient-to-r ${getTextGradient()} mx-auto mb-4 flex items-center justify-center rounded-lg`}
               >
@@ -172,7 +173,7 @@ export function Hero() {
       {/* Scroll Indicator */}
       <div className='absolute bottom-8 left-1/2 -translate-x-1/2 transform animate-bounce'>
         <svg
-          className='h-6 w-6 text-gray-400'
+          className='h-6 w-6 text-gray-600 dark:text-gray-400'
           fill='none'
           stroke='currentColor'
           viewBox='0 0 24 24'

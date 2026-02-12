@@ -1,0 +1,350 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - navigation [ref=e8]:
+      - generic [ref=e10]:
+        - link "LunaSolscape" [ref=e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e13]: LunaSolscape
+        - generic [ref=e14]:
+          - link "Products" [ref=e15] [cursor=pointer]:
+            - /url: /products
+          - link "Collections" [ref=e16] [cursor=pointer]:
+            - /url: /collections
+          - link "Blog" [ref=e17] [cursor=pointer]:
+            - /url: /blog
+          - link "About" [ref=e18] [cursor=pointer]:
+            - /url: /about
+          - button "Switch to dark mode" [ref=e19]:
+            - img [ref=e20]
+          - generic [ref=e22]:
+            - link "Shopping Cart" [ref=e23] [cursor=pointer]:
+              - /url: /cart
+              - img [ref=e24]
+            - link "User Account" [ref=e26] [cursor=pointer]:
+              - /url: /account
+              - img [ref=e27]
+    - generic [ref=e29]:
+      - generic [ref=e33]:
+        - heading "LunaSolscape" [level=1] [ref=e34]
+        - paragraph [ref=e35]: Celestial Jewelry & Accessories
+        - paragraph [ref=e36]: Discover our unique collection of tastefully designed accessories inspired by the eternal dance between the sun and moon. Experience our revolutionary color gradient sorting that mirrors the celestial cycles from sunrise to moonrise.
+        - generic [ref=e37]:
+          - link "Explore Collection" [ref=e38] [cursor=pointer]:
+            - /url: /products
+          - link "Our Story" [ref=e39] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - img [ref=e43]
+            - heading "Color Gradient Sorting" [level=3] [ref=e45]
+            - paragraph [ref=e46]: Revolutionary browsing experience with products sorted by celestial color gradients
+          - generic [ref=e47]:
+            - img [ref=e49]
+            - heading "Curated Collections" [level=3] [ref=e51]
+            - paragraph [ref=e52]: Thoughtfully selected pieces across all price segments with celestial inspiration
+          - generic [ref=e53]:
+            - img [ref=e55]
+            - heading "Coordinated Styling" [level=3] [ref=e57]
+            - paragraph [ref=e58]: Complete brand boxes for couples and individuals seeking harmonious accessories
+      - img [ref=e60]
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - heading "Experience Color Gradient Sorting" [level=2] [ref=e65]
+        - paragraph [ref=e66]: Our revolutionary feature allows you to browse products organized by color, creating a visual journey from sunrise to moonrise.
+        - generic [ref=e67]:
+          - generic [ref=e68]: "Sort by Color:"
+          - button "🌅 Sunrise to Moonrise" [ref=e69]
+          - button "🌙 Moonrise to Sunrise" [ref=e70]
+      - generic [ref=e73]:
+        - generic [ref=e74]: Pink
+        - generic [ref=e75]: Red
+        - generic [ref=e76]: Orange
+        - generic [ref=e77]: Yellow
+        - generic [ref=e78]: Green
+        - generic [ref=e79]: Cyan
+        - generic [ref=e80]: Blue
+        - generic [ref=e81]: Purple
+      - generic [ref=e82]:
+        - generic [ref=e85]:
+          - heading "Midnight Bracelet" [level=3] [ref=e86]
+          - paragraph [ref=e87]: $99
+          - generic [ref=e88]:
+            - 'generic "Hue: 0°" [ref=e89]'
+            - generic [ref=e90]: 0°
+        - generic [ref=e93]:
+          - heading "Sunrise Necklace" [level=3] [ref=e94]
+          - paragraph [ref=e95]: $129
+          - generic [ref=e96]:
+            - 'generic "Hue: 16°" [ref=e97]'
+            - generic [ref=e98]: 16°
+        - generic [ref=e101]:
+          - heading "Solar Bracelet" [level=3] [ref=e102]
+          - paragraph [ref=e103]: $159
+          - generic [ref=e104]:
+            - 'generic "Hue: 51°" [ref=e105]'
+            - generic [ref=e106]: 51°
+        - generic [ref=e109]:
+          - heading "Midday Earrings" [level=3] [ref=e110]
+          - paragraph [ref=e111]: $79
+          - generic [ref=e112]:
+            - 'generic "Hue: 84°" [ref=e113]'
+            - generic [ref=e114]: 84°
+        - generic [ref=e117]:
+          - heading "Ocean Ring" [level=3] [ref=e118]
+          - paragraph [ref=e119]: $109
+          - generic [ref=e120]:
+            - 'generic "Hue: 181°" [ref=e121]'
+            - generic [ref=e122]: 181°
+        - generic [ref=e125]:
+          - heading "Twilight Pendant" [level=3] [ref=e126]
+          - paragraph [ref=e127]: $139
+          - generic [ref=e128]:
+            - 'generic "Hue: 225°" [ref=e129]'
+            - generic [ref=e130]: 225°
+        - generic [ref=e133]:
+          - heading "Moonstone Ring" [level=3] [ref=e134]
+          - paragraph [ref=e135]: $149
+          - generic [ref=e136]:
+            - 'generic "Hue: 271°" [ref=e137]'
+            - generic [ref=e138]: 271°
+        - generic [ref=e141]:
+          - heading "Dawn Ring" [level=3] [ref=e142]
+          - paragraph [ref=e143]: $89
+          - generic [ref=e144]:
+            - 'generic "Hue: 330°" [ref=e145]'
+            - generic [ref=e146]: 330°
+      - generic [ref=e147]:
+        - paragraph [ref=e148]: This is just a preview. Our full collection features hundreds of pieces organized by this innovative color gradient system.
+        - button "Explore Full Collection" [ref=e149]
+    - generic [ref=e151]:
+      - generic [ref=e152]:
+        - heading "Featured Collection" [level=2] [ref=e153]
+        - paragraph [ref=e154]: Handpicked pieces that embody the essence of celestial beauty, perfect for those seeking unique accessories that tell a story.
+      - generic [ref=e155]:
+        - generic [ref=e156]:
+          - generic [ref=e157]:
+            - img [ref=e159]
+            - generic [ref=e161]: Sale
+            - button "Quick View" [ref=e163]
+          - generic [ref=e164]:
+            - generic [ref=e165]: Rings
+            - heading "Luna Crescent Ring" [level=3] [ref=e166]
+            - paragraph [ref=e167]: Sterling silver ring with moonstone accent
+            - generic [ref=e168]:
+              - generic "Color option 1" [ref=e169] [cursor=pointer]
+              - generic "Color option 2" [ref=e170] [cursor=pointer]
+              - generic "Color option 3" [ref=e171] [cursor=pointer]
+            - generic [ref=e172]:
+              - generic [ref=e173]:
+                - generic [ref=e174]: $149
+                - generic [ref=e175]: $189
+              - button "Add to Wishlist" [ref=e176]:
+                - img [ref=e177]
+            - button "Add to Cart" [ref=e179]
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - img [ref=e183]
+            - generic [ref=e185]: Sale
+            - button "Quick View" [ref=e187]
+          - generic [ref=e188]:
+            - generic [ref=e189]: Necklaces
+            - heading "Sol Radiance Necklace" [level=3] [ref=e190]
+            - paragraph [ref=e191]: 18k gold plated with citrine centerpiece
+            - generic [ref=e192]:
+              - generic "Color option 1" [ref=e193] [cursor=pointer]
+              - generic "Color option 2" [ref=e194] [cursor=pointer]
+              - generic "Color option 3" [ref=e195] [cursor=pointer]
+            - generic [ref=e196]:
+              - generic [ref=e197]:
+                - generic [ref=e198]: $299
+                - generic [ref=e199]: $349
+              - button "Add to Wishlist" [ref=e200]:
+                - img [ref=e201]
+            - button "Add to Cart" [ref=e203]
+        - generic [ref=e204]:
+          - generic [ref=e205]:
+            - img [ref=e207]
+            - generic [ref=e209]: Sale
+            - button "Quick View" [ref=e211]
+          - generic [ref=e212]:
+            - generic [ref=e213]: Earrings
+            - heading "Celestial Harmony Earrings" [level=3] [ref=e214]
+            - paragraph [ref=e215]: Mixed metal design representing day and night
+            - generic [ref=e216]:
+              - generic "Color option 1" [ref=e217] [cursor=pointer]
+              - generic "Color option 2" [ref=e218] [cursor=pointer]
+              - generic "Color option 3" [ref=e219] [cursor=pointer]
+            - generic [ref=e220]:
+              - generic [ref=e221]:
+                - generic [ref=e222]: $99
+                - generic [ref=e223]: $129
+              - button "Add to Wishlist" [ref=e224]:
+                - img [ref=e225]
+            - button "Add to Cart" [ref=e227]
+        - generic [ref=e228]:
+          - generic [ref=e229]:
+            - img [ref=e231]
+            - generic [ref=e233]: Sale
+            - button "Quick View" [ref=e235]
+          - generic [ref=e236]:
+            - generic [ref=e237]: Bracelets
+            - heading "Stardust Bracelet" [level=3] [ref=e238]
+            - paragraph [ref=e239]: Delicate chain with constellation charms
+            - generic [ref=e240]:
+              - generic "Color option 1" [ref=e241] [cursor=pointer]
+              - generic "Color option 2" [ref=e242] [cursor=pointer]
+              - generic "Color option 3" [ref=e243] [cursor=pointer]
+            - generic [ref=e244]:
+              - generic [ref=e245]:
+                - generic [ref=e246]: $179
+                - generic [ref=e247]: $219
+              - button "Add to Wishlist" [ref=e248]:
+                - img [ref=e249]
+            - button "Add to Cart" [ref=e251]
+      - generic [ref=e252]:
+        - paragraph [ref=e253]: Discover our complete collection with over 500 unique pieces
+        - link "View All Products" [ref=e254] [cursor=pointer]:
+          - /url: /products
+    - generic [ref=e256]:
+      - generic [ref=e257]:
+        - generic [ref=e258]:
+          - generic [ref=e259]:
+            - heading "About LunaSolscape" [level=2] [ref=e260]
+            - paragraph [ref=e261]: Born from the vision of creating a harmonious blend between celestial beauty and earthly elegance, LunaSolscape represents more than just jewelry—it's a celebration of the cosmic dance that influences our daily lives.
+          - generic [ref=e262]:
+            - paragraph [ref=e263]: Our innovative color gradient sorting system revolutionizes how you discover jewelry, organizing pieces in the same way nature organizes light—from the warm embrace of sunrise to the mysterious depths of moonrise.
+            - paragraph [ref=e264]: Each collection tells a story of transformation, much like the celestial cycles that inspire them. Whether you're seeking the bold warmth of our Sol collection or the serene elegance of our Luna pieces, every item is designed to resonate with your personal journey.
+          - generic [ref=e265]:
+            - generic [ref=e266]:
+              - generic [ref=e267]: 500+
+              - generic [ref=e268]: Unique Pieces
+            - generic [ref=e269]:
+              - generic [ref=e270]: 50K+
+              - generic [ref=e271]: Happy Customers
+            - generic [ref=e272]:
+              - generic [ref=e273]: 15+
+              - generic [ref=e274]: Countries Served
+            - generic [ref=e275]:
+              - generic [ref=e276]: 4.9★
+              - generic [ref=e277]: Customer Rating
+        - generic [ref=e282]:
+          - img [ref=e283]
+          - paragraph [ref=e285]: Celestial Beauty Meets
+          - paragraph [ref=e286]: Earthly Elegance
+      - generic [ref=e287]:
+        - generic [ref=e288]:
+          - heading "Our Core Values" [level=3] [ref=e289]
+          - paragraph [ref=e290]: The principles that guide every aspect of our design, creation, and customer experience.
+        - generic [ref=e291]:
+          - generic [ref=e292]:
+            - img [ref=e294]
+            - heading "Celestial Inspiration" [level=4] [ref=e296]
+            - paragraph [ref=e297]: Every piece draws inspiration from the eternal dance between the sun, moon, and stars.
+          - generic [ref=e298]:
+            - img [ref=e300]
+            - heading "Quality Craftsmanship" [level=4] [ref=e302]
+            - paragraph [ref=e303]: Meticulously crafted pieces that blend traditional techniques with modern aesthetics.
+          - generic [ref=e304]:
+            - img [ref=e306]
+            - heading "Sustainable Practices" [level=4] [ref=e308]
+            - paragraph [ref=e309]: Committed to ethical sourcing and environmentally responsible manufacturing processes.
+      - generic [ref=e310]:
+        - heading "Ready to Begin Your Celestial Journey?" [level=3] [ref=e311]
+        - paragraph [ref=e312]: Discover how our unique collections can complement your personal style and tell your story.
+        - button "Start Shopping" [ref=e313]
+    - generic [ref=e314]:
+      - generic [ref=e317]:
+        - heading "Join the LunaSolscape Community" [level=3] [ref=e318]
+        - paragraph [ref=e319]: Be the first to discover new collections, exclusive offers, and celestial styling tips.
+        - generic [ref=e320]:
+          - textbox "Enter your email" [ref=e321]
+          - button "Subscribe" [ref=e322]
+      - generic [ref=e324]:
+        - generic [ref=e325]:
+          - link "LunaSolscape" [ref=e326] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e328]: LunaSolscape
+          - paragraph [ref=e329]: Celestial-inspired jewelry and accessories that celebrate the eternal dance between the sun, moon, and your unique style.
+          - generic [ref=e330]:
+            - link "Instagram" [ref=e331] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e332]
+            - link "Facebook" [ref=e334] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e335]
+            - link "Pinterest" [ref=e337] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e338]
+            - link "TikTok" [ref=e340] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e341]
+        - generic [ref=e343]:
+          - heading "Quick Links" [level=4] [ref=e344]
+          - list [ref=e345]:
+            - listitem [ref=e346]:
+              - link "Products" [ref=e347] [cursor=pointer]:
+                - /url: /products
+            - listitem [ref=e348]:
+              - link "Collections" [ref=e349] [cursor=pointer]:
+                - /url: /collections
+            - listitem [ref=e350]:
+              - link "About" [ref=e351] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e352]:
+              - link "Blog" [ref=e353] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e354]:
+              - link "Contact" [ref=e355] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=e356]:
+          - heading "Categories" [level=4] [ref=e357]
+          - list [ref=e358]:
+            - listitem [ref=e359]:
+              - link "Rings" [ref=e360] [cursor=pointer]:
+                - /url: /products/rings
+            - listitem [ref=e361]:
+              - link "Necklaces" [ref=e362] [cursor=pointer]:
+                - /url: /products/necklaces
+            - listitem [ref=e363]:
+              - link "Earrings" [ref=e364] [cursor=pointer]:
+                - /url: /products/earrings
+            - listitem [ref=e365]:
+              - link "Bracelets" [ref=e366] [cursor=pointer]:
+                - /url: /products/bracelets
+            - listitem [ref=e367]:
+              - link "Sets" [ref=e368] [cursor=pointer]:
+                - /url: /products/sets
+        - generic [ref=e369]:
+          - heading "Support" [level=4] [ref=e370]
+          - list [ref=e371]:
+            - listitem [ref=e372]:
+              - link "Customer Service" [ref=e373] [cursor=pointer]:
+                - /url: /support
+            - listitem [ref=e374]:
+              - link "Shipping Info" [ref=e375] [cursor=pointer]:
+                - /url: /shipping
+            - listitem [ref=e376]:
+              - link "Returns" [ref=e377] [cursor=pointer]:
+                - /url: /returns
+            - listitem [ref=e378]:
+              - link "Size Guide" [ref=e379] [cursor=pointer]:
+                - /url: /size-guide
+            - listitem [ref=e380]:
+              - link "Care Instructions" [ref=e381] [cursor=pointer]:
+                - /url: /care
+      - generic [ref=e384]:
+        - generic [ref=e385]: © 2025 LunaSolscape. All rights reserved.
+        - generic [ref=e386]:
+          - link "Privacy Policy" [ref=e387] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e388] [cursor=pointer]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e389] [cursor=pointer]:
+            - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e395] [cursor=pointer]:
+    - img [ref=e396]
+  - alert [ref=e399]
+```

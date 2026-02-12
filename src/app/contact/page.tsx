@@ -24,10 +24,11 @@ export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false)
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const handleInputChange = (
@@ -319,7 +320,7 @@ export default function ContactPage() {
                     <h3 className='mt-4 text-lg font-medium text-gray-900 dark:text-white'>
                       Message sent successfully!
                     </h3>
-                    <p className='mt-2 text-gray-600 dark:text-gray-400'>
+                    <p className='mt-2 text-gray-800 dark:text-gray-400'>
                       Thank you for contacting us. We&apos;ll get back to you
                       within 24 hours.
                     </p>
@@ -353,7 +354,7 @@ export default function ContactPage() {
                           required
                           value={formData.name}
                           onChange={handleInputChange}
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-4 py-3 text-gray-900 placeholder-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
                           placeholder='Your full name'
                         />
                       </div>
@@ -372,7 +373,7 @@ export default function ContactPage() {
                           required
                           value={formData.email}
                           onChange={handleInputChange}
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-4 py-3 text-gray-900 placeholder-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
                           placeholder='your.email@example.com'
                         />
                       </div>
@@ -390,7 +391,7 @@ export default function ContactPage() {
                           required
                           value={formData.subject}
                           onChange={handleInputChange}
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-4 py-3 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-4 py-3 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
                         >
                           <option value=''>Select a subject</option>
                           <option value='general'>General Inquiry</option>
@@ -416,7 +417,7 @@ export default function ContactPage() {
                           rows={6}
                           value={formData.message}
                           onChange={handleInputChange}
-                          className='mt-1 block w-full rounded-md border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
+                          className='mt-1 block w-full rounded-md border border-gray-400 px-4 py-3 text-gray-900 placeholder-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400'
                           placeholder='Tell us how we can help you...'
                         />
                       </div>
@@ -445,7 +446,7 @@ export default function ContactPage() {
               <h2 className='text-center text-3xl font-bold text-gray-900 dark:text-white'>
                 Frequently Asked Questions
               </h2>
-              <p className='mt-4 text-center text-lg text-gray-600 dark:text-gray-400'>
+              <p className='mt-4 text-center text-lg text-gray-800 dark:text-gray-400'>
                 Find answers to common questions about our jewelry and services.
               </p>
 
@@ -466,7 +467,7 @@ export default function ContactPage() {
               </div>
 
               <div className='mt-12 text-center'>
-                <p className='text-gray-600 dark:text-gray-400'>
+                <p className='text-gray-800 dark:text-gray-400'>
                   Still have questions?{' '}
                   <a
                     href='#contact-form'

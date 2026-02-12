@@ -8,10 +8,11 @@ export default function AboutPage() {
   const { isDark } = useTheme()
 
   const getThemeGradient = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette
+    // Light mode: sunrise palette (darker for WCAG AAA white text contrast)
+    // Dark mode: moonrise palette
     return isDark
       ? 'from-blue-600 to-purple-600'
-      : 'from-pink-500 to-orange-500'
+      : 'from-pink-700 to-orange-600'
   }
 
   const timeline = [
@@ -220,7 +221,7 @@ export default function AboutPage() {
                 >
                   <div className='mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600'>
                     <svg
-                      className='h-12 w-12 text-gray-400'
+                      className='h-12 w-12 text-gray-600 dark:text-gray-400'
                       fill='none'
                       stroke='currentColor'
                       viewBox='0 0 24 24'
