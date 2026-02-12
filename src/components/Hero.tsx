@@ -30,7 +30,19 @@ export function Hero() {
   }
 
   const getFeatureTextColor = () => {
-    return isDark ? 'text-gray-400' : 'text-gray-800'
+    return isDark ? 'text-gray-300' : 'text-gray-700'
+  }
+
+  const getFeatureHeadingColor = () => {
+    // Theme accent colors for feature headings
+    return isDark ? 'text-purple-300' : 'text-orange-700'
+  }
+
+  const getSecondaryButtonStyle = () => {
+    // Theme-aware outline button - uses theme accent colors for border and text
+    return isDark
+      ? 'border-purple-400 text-purple-300 hover:bg-purple-900/30'
+      : 'border-orange-600 text-orange-700 hover:bg-orange-50'
   }
 
   return (
@@ -63,9 +75,7 @@ export function Hero() {
             className={`mx-auto mb-12 max-w-3xl text-lg leading-relaxed md:text-xl ${getDescriptionColor()}`}
           >
             Discover our unique collection of tastefully designed accessories
-            inspired by the eternal dance between the sun and moon. Experience
-            our revolutionary color gradient sorting that mirrors the celestial
-            cycles from sunrise to moonrise.
+            inspired by the eternal dance between the sun and moon.
           </p>
 
           {/* CTA Buttons */}
@@ -78,41 +88,14 @@ export function Hero() {
             </Link>
             <Link
               href='/about'
-              className='rounded-lg border-2 border-gray-400 px-8 py-4 text-lg font-semibold text-gray-800 transition-all duration-300 hover:scale-105 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800'
+              className={`rounded-lg border-2 px-8 py-4 text-lg font-semibold transition-all duration-300 hover:scale-105 ${getSecondaryButtonStyle()}`}
             >
               Our Story
             </Link>
           </div>
 
           {/* Features Grid */}
-          <div className='mx-auto grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-3'>
-            <div className='rounded-lg border border-gray-300 bg-white/80 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80'>
-              <div
-                className={`h-12 w-12 bg-gradient-to-r ${getTextGradient()} mx-auto mb-4 flex items-center justify-center rounded-lg`}
-              >
-                <svg
-                  className='h-6 w-6 text-white'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth={2}
-                    d='M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z'
-                  />
-                </svg>
-              </div>
-              <h3 className='mb-2 text-lg font-semibold text-gray-800 dark:text-gray-200'>
-                Color Gradient Sorting
-              </h3>
-              <p className={`text-sm ${getFeatureTextColor()}`}>
-                Revolutionary browsing experience with products sorted by
-                celestial color gradients
-              </p>
-            </div>
-
+          <div className='mx-auto grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2'>
             <div className='rounded-lg border border-gray-300 bg-white/80 p-6 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80'>
               <div
                 className={`h-12 w-12 bg-gradient-to-r ${getTextGradient()} mx-auto mb-4 flex items-center justify-center rounded-lg`}
@@ -131,7 +114,7 @@ export function Hero() {
                   />
                 </svg>
               </div>
-              <h3 className='mb-2 text-lg font-semibold text-gray-800 dark:text-gray-200'>
+              <h3 className={`mb-2 text-lg font-semibold ${getFeatureHeadingColor()}`}>
                 Curated Collections
               </h3>
               <p className={`text-sm ${getFeatureTextColor()}`}>
@@ -158,7 +141,7 @@ export function Hero() {
                   />
                 </svg>
               </div>
-              <h3 className='mb-2 text-lg font-semibold text-gray-800 dark:text-gray-200'>
+              <h3 className={`mb-2 text-lg font-semibold ${getFeatureHeadingColor()}`}>
                 Coordinated Styling
               </h3>
               <p className={`text-sm ${getFeatureTextColor()}`}>

@@ -1,6 +1,5 @@
 import { AboutSection } from '@/components/AboutSection'
 import { AnimatedBackground } from '@/components/AnimatedBackground'
-import { ColorGradientShowcase } from '@/components/ColorGradientShowcase'
 import { FeaturedProducts } from '@/components/FeaturedProducts'
 import { Footer } from '@/components/Footer'
 import { Hero } from '@/components/Hero'
@@ -12,7 +11,6 @@ export default function Home() {
       <AnimatedBackground />
       <Navbar />
       <Hero />
-      <ColorGradientShowcase />
       <FeaturedProducts />
       <AboutSection />
       <Footer />

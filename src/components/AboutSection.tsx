@@ -116,10 +116,10 @@ export function AboutSection() {
 
             <div className='space-y-6'>
               <p className='text-lg leading-relaxed text-gray-800 dark:text-gray-300'>
-                Our innovative color gradient sorting system revolutionizes how
-                you discover jewelry, organizing pieces in the same way nature
-                organizes light—from the warm embrace of sunrise to the
-                mysterious depths of moonrise.
+                Our curated collections make it easy to discover jewelry that
+                speaks to your style, with pieces organized thoughtfully across
+                celestial themes—from warm sun-inspired designs to serene
+                moon-influenced elegance.
               </p>
 
               <p className='text-lg leading-relaxed text-gray-800 dark:text-gray-300'>

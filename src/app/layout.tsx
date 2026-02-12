@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'LunaSolscape - Celestial Jewelry & Accessories',
   description:
-    'Premium celestial-inspired jewelry and accessories with unique color gradient sorting and immersive shopping experience.',
+    'Premium celestial-inspired jewelry and accessories with curated collections and immersive shopping experience.',
   keywords: [
     'jewelry',
     'accessories',
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     url: 'https://lunasolscape.com',
     title: 'LunaSolscape - Celestial Jewelry & Accessories',
     description:
-      'Premium celestial-inspired jewelry and accessories with unique color gradient sorting and immersive shopping experience.',
+      'Premium celestial-inspired jewelry and accessories with curated collections and immersive shopping experience.',
     siteName: 'LunaSolscape',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'LunaSolscape - Celestial Jewelry & Accessories',
     description:
-      'Premium celestial-inspired jewelry and accessories with unique color gradient sorting and immersive shopping experience.',
+      'Premium celestial-inspired jewelry and accessories with curated collections and immersive shopping experience.',
   },
 }
 

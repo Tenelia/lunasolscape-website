@@ -31,39 +31,6 @@ export function hslToHex(h: number, s: number, l: number): string {
   return `#${f(0)}${f(8)}${f(4)}`
 }
 
-export function getColorHue(hexColor: string): number {
-  // Remove the hash if present
-  const hex = hexColor.replace('#', '')
-
-  // Parse the r, g, b values
-  const r = parseInt(hex.substring(0, 2), 16) / 255
-  const g = parseInt(hex.substring(2, 4), 16) / 255
-  const b = parseInt(hex.substring(4, 6), 16) / 255
-
-  const max = Math.max(r, g, b)
-  const min = Math.min(r, g, b)
-  const diff = max - min
-
-  let hue = 0
-
-  if (diff !== 0) {
-    switch (max) {
-      case r:
-        hue = ((g - b) / diff) % 6
-        break
-      case g:
-        hue = (b - r) / diff + 2
-        break
-      case b:
-        hue = (r - g) / diff + 4
-        break
-    }
-  }
-
-  hue = Math.round(hue * 60)
-  return hue < 0 ? hue + 360 : hue
-}
-
 export function debounce<T extends (...args: unknown[]) => unknown>(
   func: T,
   wait: number

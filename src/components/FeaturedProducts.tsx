@@ -55,8 +55,8 @@ export function FeaturedProducts() {
   }
 
   const getAccentColor = () => {
-    // Light mode: sunrise palette, Dark mode: moonrise palette (lighter for contrast)
-    return isDark ? 'text-purple-400' : 'text-orange-600'
+    // Light mode: sunrise palette (orange-700 for 4.5:1+ contrast), Dark mode: moonrise palette
+    return isDark ? 'text-purple-400' : 'text-orange-700'
   }
 
   const getButtonGradient = () => {
@@ -65,6 +65,21 @@ export function FeaturedProducts() {
     return isDark
       ? 'from-purple-600 to-blue-600'
       : 'from-orange-600 to-amber-600'
+  }
+
+  const getDescriptionColor = () => {
+    // Theme-aware description text
+    return isDark ? 'text-gray-300' : 'text-gray-700'
+  }
+
+  const getMetaColor = () => {
+    // Theme-aware meta/secondary text
+    return isDark ? 'text-gray-400' : 'text-gray-600'
+  }
+
+  const getCardBackground = () => {
+    // Theme-aware card background
+    return isDark ? 'bg-gray-800' : 'bg-white'
   }
 
   return (
@@ -88,12 +103,12 @@ export function FeaturedProducts() {
           {featuredProducts.map((product, index) => (
             <div
               key={product.id}
-              className='group animate-slide-up rounded-xl bg-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl dark:bg-gray-800'
+              className={`group animate-slide-up rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl ${getCardBackground()}`}
               style={{ animationDelay: `${index * 200}ms` }}
             >
               {/* Product Image */}
               <div className='relative overflow-hidden rounded-t-xl'>
-                <div className='flex h-64 w-full items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600'>
+                <div className={`flex h-64 w-full items-center justify-center bg-gradient-to-br ${isDark ? 'from-gray-700 to-gray-600' : 'from-gray-100 to-gray-200'}`}>
                   <svg
                     className='h-16 w-16 text-gray-400'
                     fill='none'
@@ -112,7 +127,7 @@ export function FeaturedProducts() {
                 {/* Sale Badge */}
                 {product.originalPrice && (
                   <div
-                    className={`absolute top-3 left-3 ${getAccentColor()} rounded-full bg-white px-2 py-1 text-sm font-semibold shadow-md dark:bg-gray-800`}
+                    className={`absolute top-3 left-3 ${getAccentColor()} rounded-full px-2 py-1 text-sm font-semibold shadow-md ${getCardBackground()}`}
                   >
                     Sale
                   </div>
@@ -134,11 +149,11 @@ export function FeaturedProducts() {
                   </span>
                 </div>
 
-                <h3 className='mb-2 text-lg font-semibold text-gray-900 transition-colors group-hover:text-gray-700 dark:text-white dark:group-hover:text-gray-200'>
+                <h3 className={`mb-2 text-lg font-semibold transition-colors ${isDark ? 'text-white group-hover:text-gray-200' : 'text-gray-900 group-hover:text-gray-700'}`}>
                   {product.name}
                 </h3>
 
-                <p className='mb-4 line-clamp-2 text-sm text-gray-700 dark:text-gray-400'>
+                <p className={`mb-4 line-clamp-2 text-sm ${getDescriptionColor()}`}>
                   {product.description}
                 </p>
 
@@ -147,7 +162,7 @@ export function FeaturedProducts() {
                   {product.colors.map((color, colorIndex) => (
                     <div
                       key={colorIndex}
-                      className='h-4 w-4 cursor-pointer rounded-full border border-gray-400 transition-transform hover:scale-110 dark:border-gray-600'
+                      className={`h-4 w-4 cursor-pointer rounded-full border transition-transform hover:scale-110 ${isDark ? 'border-gray-600' : 'border-gray-400'}`}
                       style={{ backgroundColor: color }}
                       title={`Color option ${colorIndex + 1}`}
                     />
@@ -157,18 +172,18 @@ export function FeaturedProducts() {
                 {/* Price */}
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center space-x-2'>
-                    <span className='text-xl font-bold text-gray-900 dark:text-white'>
+                    <span className={`text-xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
                       ${product.price}
                     </span>
                     {product.originalPrice && (
-                      <span className='text-lg text-gray-500 line-through dark:text-gray-400'>
+                      <span className={`text-lg line-through ${getMetaColor()}`}>
                         ${product.originalPrice}
                       </span>
                     )}
                   </div>
 
                   <button
-                    className='p-2 text-gray-700 transition-colors hover:text-red-500 dark:text-gray-400'
+                    className={`p-2 transition-colors hover:text-red-500 ${getMetaColor()}`}
                     title='Add to Wishlist'
                     aria-label='Add to Wishlist'
                   >

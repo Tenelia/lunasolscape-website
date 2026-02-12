@@ -159,21 +159,6 @@ const mockProducts = [
   },
 ]
 
-const colorGradientOrder = [
-  'red',
-  'orange',
-  'yellow',
-  'green',
-  'blue',
-  'purple',
-  'pink',
-  'silver',
-  'gold',
-  'white',
-  'gray',
-  'black',
-]
-
 export default function ProductsPage() {
   const [sortBy, setSortBy] = useState('featured')
   const [filterCategory, setFilterCategory] = useState('all')
@@ -187,15 +172,6 @@ export default function ProductsPage() {
     { label: '$100 - $200', value: '100-200' },
     { label: 'Over $200', value: '200+' },
   ]
-
-  const getColorScore = (colors: string[]) => {
-    return Math.min(
-      ...colors.map(color => {
-        const index = colorGradientOrder.indexOf(color.toLowerCase())
-        return index === -1 ? 999 : index
-      })
-    )
-  }
 
   const filteredAndSortedProducts = useMemo(() => {
     const filtered = mockProducts.filter(product => {
@@ -237,11 +213,6 @@ export default function ProductsPage() {
       case 'rating':
         filtered.sort((a, b) => b.rating - a.rating)
         break
-      case 'color-gradient':
-        filtered.sort(
-          (a, b) => getColorScore(a.colors) - getColorScore(b.colors)
-        )
-        break
       case 'name':
         filtered.sort((a, b) => a.name.localeCompare(b.name))
         break
@@ -265,7 +236,7 @@ export default function ProductsPage() {
             </h1>
             <p className='mx-auto max-w-2xl text-lg text-gray-800 dark:text-gray-300'>
               Discover our curated selection of celestial-inspired jewelry and
-              accessories, sorted by our unique color gradient system.
+              accessories.
             </p>
           </div>
 
@@ -333,7 +304,6 @@ export default function ProductsPage() {
                 className='w-full rounded-lg border border-gray-400 bg-white px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-orange-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
               >
                 <option value='featured'>Featured</option>
-                <option value='color-gradient'>🌅 Color Gradient</option>
                 <option value='name'>Name A-Z</option>
                 <option value='price-low'>Price: Low to High</option>
                 <option value='price-high'>Price: High to Low</option>
@@ -347,11 +317,6 @@ export default function ProductsPage() {
             <p className='text-gray-800 dark:text-gray-400'>
               Showing {filteredAndSortedProducts.length} of{' '}
               {mockProducts.length} products
-              {sortBy === 'color-gradient' && (
-                <span className='ml-2 font-medium text-orange-500'>
-                  ✨ Sorted by celestial color gradient
-                </span>
-              )}
             </p>
           </div>
 

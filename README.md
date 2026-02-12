@@ -1,55 +1,57 @@
 # LunaSolscape E-commerce Website
 
-A modern, dynamic e-commerce platform for tastefully designed accessories and jewelry, featuring a unique celestial-inspired aesthetic and innovative color gradient sorting system.
+A modern, accessible e-commerce template for jewelry and accessories, featuring a celestial-inspired design system with WCAG 2.1 AA compliant theming.
 
 ## Project Overview
 
-LunaSolscape.com is designed to be the premier online destination for curated accessories and jewelry across all price segments. The platform offers an immersive shopping experience inspired by the celestial and natural world, featuring dynamic light/dark mode transitions with sunrise and moonrise color palettes. The original intent was to make this an ecommerce template that is easy to edit.
+LunaSolscape is designed as a reusable e-commerce template for curated accessories and jewelry. The platform offers an immersive shopping experience inspired by celestial themes, featuring dynamic light/dark mode transitions with sunrise (warm) and moonrise (cool) color palettes. Built with accessibility-first principles.
 
 ## Key Features
 
 ### Core E-commerce Functionality
-- **Product Catalog Management**: product browsing, search, and filtering
-- **Shopping Cart & Checkout**: Secure purchasing flow with multiple payment options
-- **Customer Account Management**: SSO integration with Google, Apple, Facebook, and Microsoft (pending)
-- **Order Management**: Real-time shipping tracking and automated order updates (pending)
-- **Mobile-Responsive Design**: Optimized for all devices and screen sizes(pending)
+- **Product Catalog Management**: Product browsing, search, and filtering
+- **Shopping Cart & Checkout**: Secure purchasing flow with Stripe integration
+- **Customer Account Management**: SSO integration ready (Google, Apple, Facebook, Microsoft)
+- **Order Management**: Order history and tracking
+- **Mobile-Responsive Design**: Optimized for all devices and screen sizes
 
-### Unique Brand Features
-- **Color Gradient Sorting**: product sorting by color in beautiful gradients from sunrise to moonrise
-- **Dynamic Theme System**: Smooth transitions between light and dark modes with celestial-inspired color palettes
+### Design System
+- **Dynamic Theme System**: Light mode (sunrise palette) and dark mode (moonrise palette) with smooth transitions
+- **WCAG 2.1 AA Compliance**: All color combinations validated for accessibility standards
 - **Curated Collections**: Thoughtfully organized product categories and designer collections
 - **Brand Blog**: Markdown-supported content management for brand storytelling
 
 ### Technical Features
-- **Payment Integration**: Stripe payment processing (configured)
+- **Payment Integration**: Stripe payment processing with webhook support
 - **Shopping Cart**: Server-side cart management with guest checkout support
 - **Product Variants**: Native variant support via Payload Ecommerce Plugin
 - **Admin Dashboard**: Powered by Payload CMS for content and product management
 - **SEO Optimized**: Built-in SEO plugin with Next.js for optimal performance
-- **WCAG AAA Accessibility**: All color combinations meet highest accessibility standards
+- **GraphQL API**: Flexible API layer for data querying
 - **Layout Builder**: Dynamic page layouts with customizable blocks
 
 ## Technology Stack
 
 ### Frontend
-- **Next.js 15.4.4**: React-based framework with server-side rendering
+- **Next.js 15.4**: React-based framework with App Router and server-side rendering
 - **TailwindCSS 4.1**: Utility-first CSS framework for responsive design
 - **React 19.1**: Modern React with latest features
 - **TypeScript 5.7**: Type-safe development environment
 
 ### Backend & CMS
-- **Payload CMS 3.49**: Headless CMS for content and product management
+- **Payload CMS 3.76**: Headless CMS for content and product management
 - **Payload Ecommerce Plugin**: Enterprise-grade ecommerce functionality
 - **Payload SEO Plugin**: Built-in SEO management
 - **Payload Form Builder Plugin**: Contact forms and more
-- **PostgreSQL**: Relational database for core e-commerce data
-- **Stripe**: Payment processing integration
-- **GraphQL**: API layer for efficient data querying
+- **PostgreSQL**: Relational database via `@payloadcms/db-postgres`
+- **Stripe 18.5**: Payment processing integration
+- **GraphQL 16**: API layer for efficient data querying
 
-### Development Tools
+### Testing & Quality
+- **Vitest 4.0**: Unit testing framework
+- **Playwright 1.58**: End-to-end testing with accessibility audits
+- **axe-core**: Automated accessibility testing
 - **ESLint & Prettier**: Code quality and formatting
-- **PostCSS**: CSS processing and optimization
 - **Sharp**: Image optimization and processing
 
 ## Getting Started
@@ -114,42 +116,111 @@ The application will be available at `http://localhost:3000`.
 lunasolscape-website/
 ├── src/
 │   ├── app/                    # Next.js App Router pages
-│   │   ├── (payload)/         # Payload CMS routes
+│   │   ├── (payload)/         # Payload CMS admin routes
+│   │   ├── api/               # API routes (cart, orders, products, stripe)
 │   │   ├── about/             # About page
 │   │   ├── blog/              # Blog pages
 │   │   ├── cart/              # Shopping cart
 │   │   ├── checkout/          # Checkout flow
-│   │   ├── products/          # Product pages
+│   │   ├── products/          # Product catalog and detail pages
+│   │   ├── auth/              # Authentication page
+│   │   ├── privacy/           # Privacy policy
+│   │   ├── terms/             # Terms of service
 │   │   └── ...                # Other pages
 │   ├── components/            # Reusable React components
-│   │   ├── AnimatedBackground.tsx
-│   │   ├── ColorGradientShowcase.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Navbar.tsx
+│   │   ├── AnimatedBackground.tsx   # Celestial background effects
+│   │   ├── Hero.tsx                 # Homepage hero section
+│   │   ├── Navbar.tsx               # Navigation with theme toggle
+│   │   ├── ProductCard.tsx          # Product display card
+│   │   ├── FeaturedProducts.tsx     # Featured products section
+│   │   ├── ThemeProvider.tsx        # Light/dark mode context
 │   │   └── ...
-│   ├── contexts/              # React contexts
-│   └── lib/                   # Utility functions
+│   ├── collections/           # Payload CMS collection schemas
+│   ├── blocks/                # Payload layout builder blocks
+│   ├── globals/               # Payload global configurations
+│   ├── contexts/              # React contexts (Cart, etc.)
+│   ├── lib/                   # Utility functions and helpers
+│   │   ├── colors/            # Color palette definitions
+│   │   ├── payload.ts         # Payload client helpers
+│   │   └── utils.ts           # General utilities
+│   ├── access/                # Payload access control
+│   ├── plugins/               # Custom Payload plugins
+│   └── utilities/             # Shared utilities
+├── tests/
+│   ├── unit/                  # Vitest unit tests
+│   └── e2e/                   # Playwright E2E tests
+├── scripts/                   # Build and validation scripts
+├── docs/                      # Documentation
 ├── public/                    # Static assets
-├── package.json              # Dependencies and scripts
-├── next.config.ts            # Next.js configuration
-├── payload.config.ts         # Payload CMS configuration
-├── tailwind.config.js        # TailwindCSS configuration
-└── tsconfig.json             # TypeScript configuration
+├── package.json               # Dependencies and scripts
+├── next.config.ts             # Next.js configuration
+├── src/payload.config.ts      # Payload CMS configuration
+├── tailwind.config.ts         # TailwindCSS configuration
+└── tsconfig.json              # TypeScript configuration
 ```
 
 ## Key Components
 
-### AnimatedBackground
-Dynamic background component that creates the celestial atmosphere with smooth color transitions.
+### ThemeProvider
+Manages the dynamic light/dark mode system with celestial-inspired color palettes. Provides `isDark` boolean to child components for consistent theme-aware styling.
 
-### ColorGradientShowcase
-Demonstrates the unique color sorting feature that organizes products in beautiful gradients.
+### ProductCard & FeaturedProducts
+Display product information with WCAG-compliant color contrast. Use theme-aware helper functions (`getAccentColor`, `getCardBackground`, etc.) for consistent styling across light and dark modes.
 
 ### Hero
-Main landing section with brand messaging and call-to-action.
+Main landing section with brand messaging, feature highlights, and call-to-action buttons.
 
-### ThemeProvider
-Manages the dynamic light/dark mode system with celestial-inspired color palettes.
+### AnimatedBackground
+Dynamic background component that creates the celestial atmosphere with smooth color transitions based on current theme.
+
+### Navbar
+Site navigation with integrated theme toggle button for switching between light and dark modes.
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md) for detailed architecture documentation.
+
+### High-Level Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                           Client Browser                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐                 │
+│  │ Light Mode  │  │ Dark Mode   │  │ Theme Toggle│                 │
+│  │ (Sunrise)   │  │ (Moonrise)  │  │             │                 │
+│  └─────────────┘  └─────────────┘  └─────────────┘                 │
+└─────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Next.js App Router                           │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │                    React Components                          │   │
+│  │  ThemeProvider → ProductCard, Hero, Navbar, etc.            │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │
+│  │  /products   │  │    /cart     │  │  /checkout   │              │
+│  │  /blog       │  │   /about     │  │   /api/*     │              │
+│  └──────────────┘  └──────────────┘  └──────────────┘              │
+└─────────────────────────────────────────────────────────────────────┘
+                              │
+          ┌───────────────────┼───────────────────┐
+          ▼                   ▼                   ▼
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│   Payload CMS   │  │   Stripe API    │  │   PostgreSQL    │
+│  (Admin Panel)  │  │   (Payments)    │  │   (Database)    │
+│  /admin/*       │  │   Webhooks      │  │                 │
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+```
+
+### Theme System Architecture
+
+The theme system uses React Context to propagate theme state:
+
+1. **ThemeProvider** wraps the application and manages `isDark` state
+2. Components receive `isDark` via `useTheme()` hook
+3. Helper functions (`getAccentColor()`, `getCardBackground()`, etc.) return theme-appropriate Tailwind classes
+4. All colors validated for WCAG 2.1 AA contrast ratios
 
 ## Deployment
 
@@ -162,37 +233,36 @@ The project is optimized for Vercel deployment with automatic builds and deploym
 
 ## Features Roadmap
 
-### Current MVP (v0.1)
+### Current (v0.2)
 - Core e-commerce functionality
-- Customer account management with SSO
-- Payment gateway integration
-- Basic shipping tracking
-- Product catalog management
+- Payment gateway integration (Stripe)
+- Product catalog with filtering and sorting
 - Blog with Markdown support
-- Dynamic color gradient sorting
+- WCAG 2.1 AA compliant theming
 - Mobile-responsive design
+- Unit and E2E test coverage
 
-### Future Enhancements
-- Augmented Reality (AR) try-on features
-- Multi-language support (Chinese prioritized)
+### Planned Enhancements
+- Customer account management with SSO
+- Order tracking and shipping integration
+- Multi-language support
 - Loyalty and referral programs
-- Advanced personalization with ML recommendations
 - User-generated content and reviews
-- Marketplace integrations (Alibaba, TikTok Shop, Instagram)
+- Marketplace integrations
 
 ## Performance
 
-- **Page Load Times**: Under 2 seconds for critical paths
+- **Page Load Times**: Optimized with Next.js static generation and SSR
 - **Mobile Optimization**: Fully responsive across all devices
-- **SEO**: Optimized for search engines with Next.js SSR
-- **Accessibility**: WCAG 2.1 AA compliant
+- **SEO**: Optimized with Payload SEO plugin and Next.js metadata
+- **Accessibility**: WCAG 2.1 AA compliant color contrast and semantics
 
 ## Security
 
-- Industry-standard encryption for data at rest and in transit
-- Secure payment processing with PCI compliance
-- GDPR and CCPA compliant data handling
-- Regular security audits and updates
+- Environment variable validation with Zod schemas
+- Secure payment processing via Stripe (PCI compliant)
+- Input validation on all API endpoints
+- GDPR and CCPA compliant data handling patterns
 
 ## Contributing
 

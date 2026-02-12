@@ -1,6 +1,7 @@
 'use client'
 
 import { useCart } from '@/contexts/CartContext'
+import { useTheme } from '@/components/ThemeProvider'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -41,12 +42,12 @@ const colorMapping: Record<string, string> = {
   rose: 'bg-gradient-to-r from-pink-400 to-rose-500',
 }
 
-const ColorDot = ({ color }: { color: string }) => {
+const ColorDot = ({ color, isDark }: { color: string; isDark: boolean }) => {
   const colorClass = colorMapping[color.toLowerCase()] || 'bg-gray-400'
 
   return (
     <div
-      className={`h-4 w-4 rounded-full border border-gray-400 dark:border-gray-600 ${colorClass}`}
+      className={`h-4 w-4 rounded-full border ${isDark ? 'border-gray-600' : 'border-gray-400'} ${colorClass}`}
       title={color}
     />
   )
@@ -55,6 +56,34 @@ const ColorDot = ({ color }: { color: string }) => {
 export default function ProductCard({ product }: ProductCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false)
   const { addToCart, getCartItemQuantity } = useCart()
+  const { isDark } = useTheme()
+
+  // Theme-aware colors for text elements
+  const getAccentColor = () => {
+    return isDark ? 'text-purple-400' : 'text-orange-700'
+  }
+
+  const getMetaColor = () => {
+    // WCAG AA compliant: gray-500 on white = 4.6:1, gray-400 on gray-800 = 4.5:1
+    return isDark ? 'text-gray-400' : 'text-gray-500'
+  }
+
+  const getButtonGradient = () => {
+    return isDark
+      ? 'from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700'
+      : 'from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700'
+  }
+
+  const getCardBackground = () => {
+    return isDark ? 'bg-gray-800' : 'bg-white'
+  }
+
+  const getCategoryBadgeStyle = () => {
+    // Solid backgrounds for reliable contrast
+    return isDark 
+      ? 'bg-purple-800 text-purple-200' 
+      : 'bg-orange-100 text-orange-700'
+  }
 
   const handleAddToCart = () => {
     addToCart(product.id, 1)
@@ -77,7 +106,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <span
         key={i}
         className={`text-sm ${
-          i < Math.floor(rating) ? 'text-yellow-500' : 'text-gray-400 dark:text-gray-500'
+          i < Math.floor(rating) ? 'text-yellow-500' : isDark ? 'text-gray-500' : 'text-gray-400'
         }`}
       >
         ★
@@ -88,7 +117,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const itemQuantity = getCartItemQuantity(product.id)
 
   return (
-    <div className='group relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-xl dark:bg-gray-800'>
+    <div className={`group relative overflow-hidden rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl ${getCardBackground()}`}>
       {/* Product Image */}
       <div className='relative aspect-square overflow-hidden'>
         <Link href={`/products/${product.id}`}>
@@ -103,14 +132,14 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Wishlist Button */}
         <button
           onClick={handleWishlistToggle}
-          className='absolute top-3 right-3 rounded-full bg-white/90 p-2 backdrop-blur-sm transition-colors duration-200 hover:bg-white dark:bg-gray-800/90 dark:hover:bg-gray-700'
+          className={`absolute top-3 right-3 rounded-full p-2 backdrop-blur-sm transition-colors duration-200 ${isDark ? 'bg-gray-800/90 hover:bg-gray-700' : 'bg-white/90 hover:bg-white'}`}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
         >
           <svg
             className={`h-5 w-5 ${
               isWishlisted
                 ? 'fill-current text-red-500'
-                : 'text-gray-600 dark:text-gray-300'
+                : isDark ? 'text-gray-300' : 'text-gray-600'
             }`}
             fill='none'
             stroke='currentColor'
@@ -140,7 +169,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <button
               onClick={handleAddToCart}
               disabled={!product.inStock}
-              className='w-full transform rounded-lg bg-gradient-to-r from-orange-600 to-amber-600 px-4 py-2 font-medium text-white transition-all duration-200 hover:scale-105 hover:from-orange-700 hover:to-amber-700 disabled:cursor-not-allowed disabled:opacity-50'
+              className={`w-full transform rounded-lg bg-gradient-to-r px-4 py-2 font-medium text-white transition-all duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 ${getButtonGradient()}`}
             >
               {itemQuantity > 0 ? `In Cart (${itemQuantity})` : 'Quick Add'}
             </button>
@@ -151,8 +180,8 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Product Info */}
       <div className='p-4'>
         {/* Category & Designer */}
-        <div className='mb-2 flex items-center justify-between text-xs text-gray-700 dark:text-gray-400'>
-          <span className='rounded-full bg-gray-100 px-2 py-1 dark:bg-gray-700'>
+        <div className={`mb-2 flex items-center justify-between text-xs ${getMetaColor()}`}>
+          <span className={`rounded-full px-2 py-1 font-medium ${getCategoryBadgeStyle()}`}>
             {product.category}
           </span>
           <span>{product.designer}</span>
@@ -160,7 +189,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Product Name */}
         <Link href={`/products/${product.id}`}>
-          <h3 className='mb-2 line-clamp-2 font-semibold text-gray-900 transition-colors hover:text-orange-500 dark:text-white dark:hover:text-orange-400'>
+          <h3 className={`mb-2 line-clamp-2 font-semibold transition-colors ${isDark ? 'text-white hover:text-purple-400' : 'text-gray-900 hover:text-orange-600'}`}>
             {product.name}
           </h3>
         </Link>
@@ -168,7 +197,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Rating */}
         <div className='mb-3 flex items-center gap-2'>
           <div className='flex items-center'>{renderStars(product.rating)}</div>
-          <span className='text-xs text-gray-700 dark:text-gray-400'>
+          <span className={`text-xs ${getMetaColor()}`}>
             ({product.reviewCount})
           </span>
         </div>
@@ -176,14 +205,14 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Colors */}
         {product.colors.length > 0 && (
           <div className='mb-3 flex items-center gap-1'>
-            <span className='mr-2 text-xs text-gray-700 dark:text-gray-400'>
+            <span className={`mr-2 text-xs ${getMetaColor()}`}>
               Colors:
             </span>
             {product.colors.slice(0, 4).map((color, index) => (
-              <ColorDot key={index} color={color} />
+              <ColorDot key={index} color={color} isDark={isDark} />
             ))}
             {product.colors.length > 4 && (
-              <span className='text-xs text-gray-700 dark:text-gray-400'>
+              <span className={`text-xs ${getMetaColor()}`}>
                 +{product.colors.length - 4}
               </span>
             )}
@@ -193,10 +222,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Price & Collection */}
         <div className='flex items-center justify-between'>
           <div>
-            <span className='text-lg font-bold text-gray-900 dark:text-white'>
+            <span className={`text-lg font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>
               {formatPrice(product.price)}
             </span>
-            <div className='text-xs text-gray-700 dark:text-gray-400'>
+            <div className={`text-xs ${getAccentColor()}`}>
               {product.collection}
             </div>
           </div>

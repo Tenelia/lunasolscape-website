@@ -7,6 +7,8 @@
 
 # testing
 /coverage
+!public/**/*.png
+.playwright-mcp/
 
 # next.js
 /.next/
